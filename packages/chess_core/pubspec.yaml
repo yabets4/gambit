@@ -1,0 +1,15 @@
+name: chess_core
+description: Platform-free chess trainer logic shared by the desktop and phone apps (models, hub client).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  dartchess: ^0.15.0
+  http: ^1.6.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

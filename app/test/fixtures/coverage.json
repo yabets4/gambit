@@ -1,0 +1,1705 @@
+{
+ "games": 766,
+ "in_book": 766,
+ "avg_depth": 3.9,
+ "followed_to_end": 1,
+ "score_in_book": 61,
+ "score_after_deviation": 56,
+ "deviations": [
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6"
+   ],
+   "played": "Bc4",
+   "expected": [
+    "d4"
+   ],
+   "count": 170,
+   "games": [
+    "lichess:demo0034",
+    "lichess:fE3Gjmrj",
+    "chesscom:184798760232",
+    "chesscom:184798056878",
+    "lichess:ozdf2Ah1"
+   ],
+   "score": 52
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 d6",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6"
+   ],
+   "played": "Bc4",
+   "expected": [
+    "d4"
+   ],
+   "count": 43,
+   "games": [
+    "lichess:O1FfTBts",
+    "lichess:ErV7tQAQ",
+    "lichess:R4TJVobD",
+    "lichess:FJKprdmY",
+    "lichess:2v53GYL3"
+   ],
+   "score": 49
+  },
+  {
+   "moves": "1.e4 c5",
+   "sans": [
+    "e4",
+    "c5"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "d4"
+   ],
+   "count": 39,
+   "games": [
+    "lichess:demo0009",
+    "lichess:demo0017",
+    "lichess:demo0038",
+    "chesscom:186327382744",
+    "lichess:BjW9RoRj"
+   ],
+   "score": 69
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "exd4"
+   ],
+   "played": "Nxd4",
+   "expected": [
+    "Bc4"
+   ],
+   "count": 34,
+   "games": [
+    "chesscom:100000000002",
+    "chesscom:100000000007",
+    "lichess:demo0013",
+    "lichess:demo0023",
+    "lichess:demo0027"
+   ],
+   "score": 72
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nf6",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6"
+   ],
+   "played": "Nc3",
+   "expected": [
+    "Nxe5"
+   ],
+   "count": 31,
+   "games": [
+    "lichess:NuI6DE2X",
+    "lichess:11frAVSu",
+    "lichess:F6pnKHyV",
+    "chesscom:171836817752",
+    "chesscom:171421557928"
+   ],
+   "score": 58
+  },
+  {
+   "moves": "1.e4 d5",
+   "sans": [
+    "e4",
+    "d5"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "exd5"
+   ],
+   "count": 23,
+   "games": [
+    "chesscom:185965568188",
+    "lichess:wJi1FSO9",
+    "lichess:7UrdJN36",
+    "lichess:T2Cq6Oqu",
+    "lichess:RumSSMEg"
+   ],
+   "score": 46
+  },
+  {
+   "moves": "1.e4 c6 2.d4 d5",
+   "sans": [
+    "e4",
+    "c6",
+    "d4",
+    "d5"
+   ],
+   "played": "Nc3",
+   "expected": [
+    "e5"
+   ],
+   "count": 18,
+   "games": [
+    "chesscom:100000000005",
+    "lichess:demo0011",
+    "lichess:W2ozPFOe",
+    "lichess:6ZCKCnvI",
+    "chesscom:186286727176"
+   ],
+   "score": 83
+  },
+  {
+   "moves": "1.e4 e6 2.d4 d5",
+   "sans": [
+    "e4",
+    "e6",
+    "d4",
+    "d5"
+   ],
+   "played": "exd5",
+   "expected": [
+    "e5"
+   ],
+   "count": 13,
+   "games": [
+    "lichess:f4zgC7fF",
+    "chesscom:186675389554",
+    "chesscom:186671662678",
+    "lichess:JgojxRs0",
+    "lichess:PX6wYZ1h"
+   ],
+   "score": 31
+  },
+  {
+   "moves": "1.e4 g6 2.d4 Bg7",
+   "sans": [
+    "e4",
+    "g6",
+    "d4",
+    "Bg7"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "Nc3"
+   ],
+   "count": 12,
+   "games": [
+    "lichess:70g1uBT1",
+    "lichess:GSxfGKR1",
+    "lichess:4uBkM5iY",
+    "lichess:bUkZ08mB",
+    "lichess:2U9oPPGQ"
+   ],
+   "score": 58
+  },
+  {
+   "moves": "1.e4 e6",
+   "sans": [
+    "e4",
+    "e6"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "d4"
+   ],
+   "count": 10,
+   "games": [
+    "lichess:vdrv0KiA",
+    "lichess:f0eDaGgu",
+    "chesscom:171590677410",
+    "chesscom:171324274500",
+    "chesscom:169752055770"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 d6",
+   "sans": [
+    "e4",
+    "d6"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "d4"
+   ],
+   "count": 9,
+   "games": [
+    "lichess:demo0025",
+    "chesscom:186334237996",
+    "lichess:OBpVEba6",
+    "lichess:6yLLBdO0",
+    "lichess:eu2vbHnP"
+   ],
+   "score": 44
+  },
+  {
+   "moves": "1.e4 Nf6",
+   "sans": [
+    "e4",
+    "Nf6"
+   ],
+   "played": "Nc3",
+   "expected": [
+    "e5"
+   ],
+   "count": 9,
+   "games": [
+    "lichess:SJUaiyL3",
+    "chesscom:170655558660",
+    "chesscom:170581586912",
+    "chesscom:165180660536",
+    "chesscom:147915428178"
+   ],
+   "score": 67
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qd8"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "d4"
+   ],
+   "count": 8,
+   "games": [
+    "lichess:9fk59G5Q",
+    "lichess:SCi7Px8D",
+    "lichess:XSCJZN0H",
+    "lichess:sWLKt0iC",
+    "chesscom:172155053822"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 Nc6",
+   "sans": [
+    "e4",
+    "Nc6"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "d4"
+   ],
+   "count": 7,
+   "games": [
+    "lichess:XACIP9eE",
+    "lichess:TkE636td",
+    "chesscom:172728140918",
+    "chesscom:167912636972",
+    "chesscom:148514526274"
+   ],
+   "score": 71
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Nf6",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Nf6"
+   ],
+   "played": "Nc3",
+   "expected": [
+    "d4"
+   ],
+   "count": 6,
+   "games": [
+    "lichess:8Myv6bZA",
+    "lichess:32P3K3o2",
+    "lichess:AdnZVClL",
+    "chesscom:148556539212",
+    "chesscom:147693668970"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 b6 2.d4 Bb7",
+   "sans": [
+    "e4",
+    "b6",
+    "d4",
+    "Bb7"
+   ],
+   "played": "Nc3",
+   "expected": [
+    "Bd3"
+   ],
+   "count": 6,
+   "games": [
+    "lichess:FxGDPyyl",
+    "lichess:UhphplOk",
+    "lichess:78fm4rOf",
+    "chesscom:169218954246",
+    "chesscom:168008523224"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 c6",
+   "sans": [
+    "e4",
+    "c6"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "d4"
+   ],
+   "count": 6,
+   "games": [
+    "lichess:pFVieLMr",
+    "lichess:fd412frs",
+    "lichess:9t5yajez",
+    "chesscom:171511026212",
+    "chesscom:170181790930"
+   ],
+   "score": 33
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6"
+   ],
+   "played": "Nc3",
+   "expected": [
+    "d4"
+   ],
+   "count": 6,
+   "games": [
+    "lichess:gSN7Xks8",
+    "chesscom:137433367256",
+    "chesscom:136958770668",
+    "chesscom:137937045477",
+    "chesscom:136398910070"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qa5"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "d4"
+   ],
+   "count": 5,
+   "games": [
+    "chesscom:100000000029",
+    "lichess:0KRSiS9W",
+    "lichess:afA46NHx",
+    "chesscom:172812287484",
+    "chesscom:146259212264"
+   ],
+   "score": 60
+  },
+  {
+   "moves": "1.e4 e5",
+   "sans": [
+    "e4",
+    "e5"
+   ],
+   "played": "Qh5",
+   "expected": [
+    "Nf3"
+   ],
+   "count": 5,
+   "games": [
+    "chesscom:166054465602",
+    "chesscom:147400320812",
+    "chesscom:146112540138",
+    "chesscom:144121885940",
+    "chesscom:144091280382"
+   ],
+   "score": 20
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nf6",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6"
+   ],
+   "played": "Bc4",
+   "expected": [
+    "Nxe5"
+   ],
+   "count": 3,
+   "games": [
+    "lichess:QYE6nyCm",
+    "chesscom:137937038065",
+    "chesscom:136653779384"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 d6 2.d4 Nf6 3.Nc3 g6",
+   "sans": [
+    "e4",
+    "d6",
+    "d4",
+    "Nf6",
+    "Nc3",
+    "g6"
+   ],
+   "played": "Bd3",
+   "expected": [
+    "Be3"
+   ],
+   "count": 2,
+   "games": [
+    "lichess:T3n5TZRT",
+    "lichess:zaVKjpAy"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 g6 2.d4 Bg7 3.Nc3 d6",
+   "sans": [
+    "e4",
+    "g6",
+    "d4",
+    "Bg7",
+    "Nc3",
+    "d6"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "Be3"
+   ],
+   "count": 2,
+   "games": [
+    "lichess:dykKiQ0D",
+    "lichess:diQnR9sa"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 b6",
+   "sans": [
+    "e4",
+    "b6"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "d4"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:171966831986",
+    "chesscom:170182375424"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "",
+   "sans": [],
+   "played": "e3",
+   "expected": [
+    "e4"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:170231963158",
+    "chesscom:136327345390"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 e5",
+   "sans": [
+    "e4",
+    "e5"
+   ],
+   "played": "Nc3",
+   "expected": [
+    "Nf3"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:169038377502",
+    "chesscom:168946469722"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6"
+   ],
+   "played": "Bb5",
+   "expected": [
+    "d4"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:168694467590",
+    "chesscom:166644789638"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 f5",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "f5"
+   ],
+   "played": "exf5",
+   "expected": [
+    "Nxe5"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:148149264928",
+    "chesscom:147699377396"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 c6 2.d4 d5 3.e5 Bf5",
+   "sans": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "e5",
+    "Bf5"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "Nc3"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:147076504994",
+    "chesscom:146781723436"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 d6",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6"
+   ],
+   "played": "Nc3",
+   "expected": [
+    "d4"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:146738029806",
+    "chesscom:136171477764"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Nf6",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Nf6"
+   ],
+   "played": "Bb5+",
+   "expected": [
+    "d4"
+   ],
+   "count": 1,
+   "games": [
+    "chesscom:100000000001"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8 4.d4 Nf6 5.Nf3 Bg4",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qd8",
+    "d4",
+    "Nf6",
+    "Nf3",
+    "Bg4"
+   ],
+   "played": "Bd3",
+   "expected": [
+    "h3"
+   ],
+   "count": 1,
+   "games": [
+    "chesscom:100000000003"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 a6 2.d4 b5 3.Nf3 Bb7",
+   "sans": [
+    "e4",
+    "a6",
+    "d4",
+    "b5",
+    "Nf3",
+    "Bb7"
+   ],
+   "played": "e5",
+   "expected": [
+    "Bd3"
+   ],
+   "count": 1,
+   "games": [
+    "chesscom:186428512066"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 g6 2.d4 Bg7",
+   "sans": [
+    "e4",
+    "g6",
+    "d4",
+    "Bg7"
+   ],
+   "played": "Bf4",
+   "expected": [
+    "Nc3"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:xjdPIFJP"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 c6",
+   "sans": [
+    "e4",
+    "c6"
+   ],
+   "played": "d3",
+   "expected": [
+    "d4"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:T8OECKBN"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 d6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Be7",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "Be7"
+   ],
+   "played": "Bd3",
+   "expected": [
+    "Bf4"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:4MAS9Qq2"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 e6 2.d4 d5 3.e5 c5",
+   "sans": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "c3"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:ybnvD42O"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 d6 2.d4 Nf6 3.Nc3 g6",
+   "sans": [
+    "e4",
+    "d6",
+    "d4",
+    "Nf6",
+    "Nc3",
+    "g6"
+   ],
+   "played": "Nf3",
+   "expected": [
+    "Be3"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:AZ4xXzLt"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6"
+   ],
+   "played": "Bd3",
+   "expected": [
+    "d4"
+   ],
+   "count": 1,
+   "games": [
+    "chesscom:184147185198"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 c6 2.d4 d5",
+   "sans": [
+    "e4",
+    "c6",
+    "d4",
+    "d5"
+   ],
+   "played": "exd5",
+   "expected": [
+    "e5"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:O5TOlF0q"
+   ],
+   "score": 100
+  }
+ ],
+ "gaps": [
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3"
+   ],
+   "played": "Qe6+",
+   "expected": [
+    "Qa5",
+    "Qd6",
+    "Qd8"
+   ],
+   "count": 21,
+   "games": [
+    "chesscom:186331730970",
+    "chesscom:184792009214",
+    "lichess:wcNfOjwv",
+    "chesscom:167910560514",
+    "chesscom:166760668598"
+   ],
+   "score": 67
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3"
+   ],
+   "played": "Bc5",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "d6",
+    "f5"
+   ],
+   "count": 17,
+   "games": [
+    "lichess:dSUIkUsx",
+    "chesscom:185705991702",
+    "lichess:QpFnDYzY",
+    "lichess:HWA3m6YG",
+    "chesscom:171017939366"
+   ],
+   "score": 26
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3"
+   ],
+   "played": "Qf6",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "d6",
+    "f5"
+   ],
+   "count": 15,
+   "games": [
+    "lichess:QGvmXqv6",
+    "lichess:Tayj7YrZ",
+    "chesscom:167085413108",
+    "chesscom:164092578070",
+    "chesscom:146868544298"
+   ],
+   "score": 80
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3"
+   ],
+   "played": "Qe5+",
+   "expected": [
+    "Qa5",
+    "Qd6",
+    "Qd8"
+   ],
+   "count": 14,
+   "games": [
+    "lichess:YKIzYeCM",
+    "chesscom:169952333060",
+    "chesscom:164867104130",
+    "chesscom:164855987537",
+    "chesscom:164001110852"
+   ],
+   "score": 43
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3"
+   ],
+   "played": "d5",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "d6",
+    "f5"
+   ],
+   "count": 13,
+   "games": [
+    "chesscom:185710200898",
+    "lichess:ev0oHG34",
+    "chesscom:171121787274",
+    "chesscom:165845641672",
+    "chesscom:164091857310"
+   ],
+   "score": 62
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3"
+   ],
+   "played": "f6",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "d6",
+    "f5"
+   ],
+   "count": 9,
+   "games": [
+    "chesscom:186278280752",
+    "lichess:7vpLhkpT",
+    "lichess:v354dVXh",
+    "lichess:WRwgiQ6E",
+    "lichess:yzJBS1tl"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6 3.d4",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4"
+   ],
+   "played": "f6",
+   "expected": [
+    "exd4"
+   ],
+   "count": 7,
+   "games": [
+    "lichess:kqVWOTXC",
+    "lichess:BYRTpEcN",
+    "chesscom:186087522836",
+    "lichess:5xr46xgk",
+    "lichess:XAOFDUwz"
+   ],
+   "score": 64
+  },
+  {
+   "moves": "1.e4 e6 2.d4",
+   "sans": [
+    "e4",
+    "e6",
+    "d4"
+   ],
+   "played": "c5",
+   "expected": [
+    "d5"
+   ],
+   "count": 7,
+   "games": [
+    "lichess:3j7Y84so",
+    "chesscom:186538643536",
+    "chesscom:173716175132",
+    "lichess:Rm4faAdB",
+    "chesscom:164955328414"
+   ],
+   "score": 43
+  },
+  {
+   "moves": "1.e4 d6 2.d4",
+   "sans": [
+    "e4",
+    "d6",
+    "d4"
+   ],
+   "played": "e6",
+   "expected": [
+    "Nf6"
+   ],
+   "count": 6,
+   "games": [
+    "lichess:demo0019",
+    "chesscom:186327756492",
+    "lichess:C479YvqS",
+    "lichess:bipEQh8t",
+    "chesscom:167855917662"
+   ],
+   "score": 67
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8 4.d4",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qd8",
+    "d4"
+   ],
+   "played": "e6",
+   "expected": [
+    "Nf6"
+   ],
+   "count": 6,
+   "games": [
+    "lichess:demo0033",
+    "chesscom:170569037194",
+    "chesscom:148347903612",
+    "chesscom:146799305844",
+    "chesscom:146378153164"
+   ],
+   "score": 83
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6 3.d4",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4"
+   ],
+   "played": "Nf6",
+   "expected": [
+    "exd4"
+   ],
+   "count": 5,
+   "games": [
+    "lichess:demo0015",
+    "lichess:D0X6qaNC",
+    "lichess:xlFTaurk",
+    "lichess:de8rtC0J",
+    "chesscom:143824874634"
+   ],
+   "score": 40
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nf6 3.Nxe5",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6",
+    "Nxe5"
+   ],
+   "played": "Nc6",
+   "expected": [
+    "d6"
+   ],
+   "count": 4,
+   "games": [
+    "chesscom:186326351410",
+    "chesscom:186287704866",
+    "lichess:1dEWZ3eg",
+    "lichess:tV0uablu"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nf6 3.Nxe5",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6",
+    "Nxe5"
+   ],
+   "played": "Nxe4",
+   "expected": [
+    "d6"
+   ],
+   "count": 4,
+   "games": [
+    "lichess:qcNEIoC1",
+    "lichess:5EhNGzdy",
+    "lichess:fFmMsXld",
+    "chesscom:137264054994"
+   ],
+   "score": 75
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3"
+   ],
+   "played": "Bd6",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "d6",
+    "f5"
+   ],
+   "count": 4,
+   "games": [
+    "chesscom:171706562256",
+    "chesscom:169118809422",
+    "chesscom:147631925696",
+    "chesscom:145083881392"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4",
+   "sans": [
+    "e4"
+   ],
+   "played": "g5",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "a6",
+    "b6",
+    "c5",
+    "c6",
+    "d5",
+    "d6",
+    "e5",
+    "e6",
+    "g6"
+   ],
+   "count": 3,
+   "games": [
+    "chesscom:100000000031",
+    "lichess:k4whjfBO",
+    "chesscom:169596387516"
+   ],
+   "score": 67
+  },
+  {
+   "moves": "1.e4 d6 2.d4 Nf6 3.Nc3",
+   "sans": [
+    "e4",
+    "d6",
+    "d4",
+    "Nf6",
+    "Nc3"
+   ],
+   "played": "c6",
+   "expected": [
+    "g6"
+   ],
+   "count": 3,
+   "games": [
+    "chesscom:100000000032",
+    "lichess:rh8ShVLg",
+    "lichess:r8fGZ4P7"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 e6 2.d4",
+   "sans": [
+    "e4",
+    "e6",
+    "d4"
+   ],
+   "played": "c6",
+   "expected": [
+    "d5"
+   ],
+   "count": 3,
+   "games": [
+    "chesscom:184017818766",
+    "chesscom:148179534464",
+    "chesscom:147046960804"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4",
+   "sans": [
+    "e4"
+   ],
+   "played": "f6",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "a6",
+    "b6",
+    "c5",
+    "c6",
+    "d5",
+    "d6",
+    "e5",
+    "e6",
+    "g6"
+   ],
+   "count": 3,
+   "games": [
+    "lichess:jbSxPUd8",
+    "lichess:uxXo8p1q",
+    "chesscom:165195283616"
+   ],
+   "score": 33
+  },
+  {
+   "moves": "1.e4 e6 2.d4",
+   "sans": [
+    "e4",
+    "e6",
+    "d4"
+   ],
+   "played": "Nf6",
+   "expected": [
+    "d5"
+   ],
+   "count": 3,
+   "games": [
+    "lichess:iTo5HoLe",
+    "chesscom:167083253732",
+    "chesscom:147925140078"
+   ],
+   "score": 33
+  },
+  {
+   "moves": "1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3",
+   "sans": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5",
+    "c3",
+    "Nc6",
+    "Nf3"
+   ],
+   "played": "Nge7",
+   "expected": [
+    "Bd7",
+    "Qb6"
+   ],
+   "count": 3,
+   "games": [
+    "lichess:w0aD7a0n",
+    "chesscom:147247428632",
+    "chesscom:147113078124"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3"
+   ],
+   "played": "Qe7",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "d6",
+    "f5"
+   ],
+   "count": 3,
+   "games": [
+    "chesscom:167366674474",
+    "chesscom:165195077056",
+    "chesscom:137101106428"
+   ],
+   "score": 67
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8 4.d4",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qd8",
+    "d4"
+   ],
+   "played": "Nc6",
+   "expected": [
+    "Nf6"
+   ],
+   "count": 3,
+   "games": [
+    "chesscom:147066269056",
+    "chesscom:146818705912",
+    "chesscom:146115428194"
+   ],
+   "score": 67
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qa5",
+    "d4"
+   ],
+   "played": "e6",
+   "expected": [
+    "Nf6"
+   ],
+   "count": 2,
+   "games": [
+    "lichess:rMWgHQUT",
+    "chesscom:146460981600"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 e6 2.d4",
+   "sans": [
+    "e4",
+    "e6",
+    "d4"
+   ],
+   "played": "b6",
+   "expected": [
+    "d5"
+   ],
+   "count": 2,
+   "games": [
+    "lichess:bz5K2l8G",
+    "lichess:KleQfjPb"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 c6 2.d4",
+   "sans": [
+    "e4",
+    "c6",
+    "d4"
+   ],
+   "played": "Qb6",
+   "expected": [
+    "d5"
+   ],
+   "count": 2,
+   "games": [
+    "lichess:CtAdZnjy",
+    "chesscom:174521292668"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6 3.d4",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4"
+   ],
+   "played": "Nxd4",
+   "expected": [
+    "exd4"
+   ],
+   "count": 2,
+   "games": [
+    "lichess:89NXmemO",
+    "chesscom:144921955834"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 e6 2.d4",
+   "sans": [
+    "e4",
+    "e6",
+    "d4"
+   ],
+   "played": "d6",
+   "expected": [
+    "d5"
+   ],
+   "count": 2,
+   "games": [
+    "lichess:D4s0SKvE",
+    "chesscom:144917597586"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4",
+   "sans": [
+    "e4"
+   ],
+   "played": "h5",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "a6",
+    "b6",
+    "c5",
+    "c6",
+    "d5",
+    "d6",
+    "e5",
+    "e6",
+    "g6"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:172711088666",
+    "chesscom:168272434004"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4",
+   "sans": [
+    "e4"
+   ],
+   "played": "h6",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "a6",
+    "b6",
+    "c5",
+    "c6",
+    "d5",
+    "d6",
+    "e5",
+    "e6",
+    "g6"
+   ],
+   "count": 2,
+   "games": [
+    "lichess:phhzDjpB",
+    "chesscom:171206001814"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qa5",
+    "d4"
+   ],
+   "played": "e5",
+   "expected": [
+    "Nf6"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:170383248284",
+    "chesscom:145260849358"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 c6 2.d4 d5 3.e5",
+   "sans": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "e5"
+   ],
+   "played": "e6",
+   "expected": [
+    "Bf5",
+    "c5"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:147548791322",
+    "chesscom:146237275658"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3"
+   ],
+   "played": "Qc6",
+   "expected": [
+    "Qa5",
+    "Qd6",
+    "Qd8"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:147402473546",
+    "chesscom:137414303988"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 e6 2.d4",
+   "sans": [
+    "e4",
+    "e6",
+    "d4"
+   ],
+   "played": "Qh4",
+   "expected": [
+    "d5"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:146819011424",
+    "chesscom:146425673754"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 e6 2.d4",
+   "sans": [
+    "e4",
+    "e6",
+    "d4"
+   ],
+   "played": "Bb4+",
+   "expected": [
+    "d5"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:146683626036",
+    "chesscom:146463276962"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8 4.d4 Nf6 5.Nf3",
+   "sans": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qd8",
+    "d4",
+    "Nf6",
+    "Nf3"
+   ],
+   "played": "e6",
+   "expected": [
+    "Bg4"
+   ],
+   "count": 2,
+   "games": [
+    "chesscom:146588407518",
+    "chesscom:146435899986"
+   ],
+   "score": 50
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6",
+    "Nxe5",
+    "d6",
+    "Nf3"
+   ],
+   "played": "Bg4",
+   "expected": [
+    "Nxe4"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:HCdleXlV"
+   ],
+   "score": 0
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3"
+   ],
+   "played": "c5",
+   "expected": [
+    "Nc6",
+    "Nf6",
+    "d6",
+    "f5"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:qAXrXWse"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 d6 3.d4",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4"
+   ],
+   "played": "Bg4",
+   "expected": [
+    "exd4"
+   ],
+   "count": 1,
+   "games": [
+    "lichess:wEgpyUeQ"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 e5 2.Nf3 Nc6 3.d4",
+   "sans": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4"
+   ],
+   "played": "Bb4+",
+   "expected": [
+    "exd4"
+   ],
+   "count": 1,
+   "games": [
+    "chesscom:186520982052"
+   ],
+   "score": 100
+  },
+  {
+   "moves": "1.e4 a6 2.d4",
+   "sans": [
+    "e4",
+    "a6",
+    "d4"
+   ],
+   "played": "Nc6",
+   "expected": [
+    "b5"
+   ],
+   "count": 1,
+   "games": [
+    "chesscom:186508021880"
+   ],
+   "score": 100
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"engine":{"available":true,"name":"Stockfish 19"},"llm":{"running":true,"model":"qwen2.5:3b","model_installed":true,"models":["qwen2.5:3b","nomic-embed-text:latest","bge-m3:latest"]},"book_positions":7982,"games":1556,"queued_jobs":1,"usernames":{"chesscom":"student_player","lichess":"student_player2"}}

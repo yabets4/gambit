@@ -1,0 +1,41 @@
+{
+  "entries": [
+    {
+      "game_id": "lichess:g1", "ply": 7, "move_number": 4, "color": "white", "kind": "brilliant",
+      "san": "Bxf7+", "uci": "c4f7",
+      "fen_before": "r1bqkbnr/pppp1ppp/2n5/8/2B1Pp2/8/PPPP2PP/RNBQK1NR w KQkq - 2 4",
+      "class": "brilliant", "sacrifice": 2, "sound": true,
+      "ep_before": 0.55, "ep_played": 0.55, "ep_loss": 0.0,
+      "best_san": "Bxf7+", "best_pv_san": ["Bxf7+", "Kxf7", "Qh5+"], "reply_pv_san": ["Kxf7", "Qh5+", "g6", "Qxe5"],
+      "note": "The king had no defenders and my queen comes to h5 with check.", "starred": true,
+      "game": {"white": "me", "black": "Rival99", "white_elo": 1520, "black_elo": 1544, "result": "1-0",
+               "user_color": "white", "end_time": 1764000000, "opening": "King's Gambit Accepted",
+               "eco": "C33", "url": "https://lichess.org/g1", "site": "lichess", "time_class": "rapid"}
+    },
+    {
+      "game_id": "lichess:g2", "ply": 11, "move_number": 6, "color": "white", "kind": "sacrifice",
+      "san": "Nxf7", "uci": "g5f7",
+      "fen_before": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+      "class": "mistake", "sacrifice": 2, "sound": false,
+      "ep_before": 0.62, "ep_played": 0.47, "ep_loss": 0.15,
+      "best_san": "d4", "best_pv_san": ["d4", "exd4", "O-O"], "reply_pv_san": ["Kxf7", "Qf3+", "Ke6"],
+      "note": "", "starred": false,
+      "game": {"white": "me", "black": "knightowl", "white_elo": 1510, "black_elo": 1602, "result": "0-1",
+               "user_color": "white", "end_time": 1763500000, "opening": "Italian Game: Two Knights, Fried Liver Attack",
+               "eco": "C57", "url": "https://lichess.org/g2", "site": "lichess", "time_class": "blitz"}
+    },
+    {
+      "game_id": "lichess:g3", "ply": 3, "move_number": 2, "color": "white", "kind": "sacrifice",
+      "san": "f4", "uci": "f2f4",
+      "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "class": "good", "sacrifice": 1, "sound": true,
+      "ep_before": 0.54, "ep_played": 0.49, "ep_loss": 0.05,
+      "best_san": "Nf3", "best_pv_san": ["Nf3", "Nc6"], "reply_pv_san": ["exf4", "Nf3", "g5"],
+      "note": "", "starred": false,
+      "game": {"white": "me", "black": "pawnstorm", "white_elo": 1500, "black_elo": 1480, "result": "1/2-1/2",
+               "user_color": "white", "end_time": 1763000000, "opening": "King's Gambit",
+               "eco": "C30", "url": "https://lichess.org/g3", "site": "lichess", "time_class": "rapid"}
+    }
+  ],
+  "counts": {"all": 3, "brilliant": 1, "sacrifice": 2, "starred": 1, "noted": 1}
+}

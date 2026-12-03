@@ -1,0 +1,404 @@
+{
+ "repertoires": [
+  {
+   "id": 1,
+   "name": "White: Attacking 1.e4",
+   "color": "white",
+   "description": "Gambits and attacks against everything: Scotch Gambit / Max Lange, Smith-Morra, Milner-Barry, Caro-Kann Tal Attack, Pirc 150 Attack, Alekhine Four Pawns.",
+   "builtin": true,
+   "enabled": true,
+   "lines": 38,
+   "learned_lines": 3,
+   "mature_lines": 0,
+   "moves": 200,
+   "cards": 26,
+   "due": 3,
+   "chapters": 8
+  },
+  {
+   "id": 2,
+   "name": "Black: 1...e5 counterattack",
+   "color": "black",
+   "description": "Answer 1.e4 with fire: Two Knights gambit lines, Schliemann, Rubinstein Countergambit, Frankenstein-Dracula, King's Gambit with ...d5.",
+   "builtin": true,
+   "enabled": true,
+   "lines": 39,
+   "learned_lines": 0,
+   "mature_lines": 0,
+   "moves": 203,
+   "cards": 0,
+   "due": 0,
+   "chapters": 7
+  },
+  {
+   "id": 3,
+   "name": "Black: Budapest & King's Indian",
+   "color": "black",
+   "description": "Vs 1.d4 and flank openings: Budapest Gambit, King's Indian attack with ...f5, anti-London and Trompowsky lines, From's Gambit vs 1.f4.",
+   "builtin": true,
+   "enabled": true,
+   "lines": 26,
+   "learned_lines": 0,
+   "mature_lines": 0,
+   "moves": 124,
+   "cards": 0,
+   "due": 0,
+   "chapters": 4
+  }
+ ],
+ "due": 3,
+ "new_lines": 100,
+ "training": {
+  "streak": 4,
+  "reviewed_today": 26,
+  "retention_30d": 100.0,
+  "reviews_30d": 15,
+  "forecast": [
+   0,
+   0,
+   23,
+   0,
+   0,
+   0,
+   0
+  ],
+  "heatmap": [
+   {
+    "day": "2026-09-01",
+    "count": 0
+   },
+   {
+    "day": "2026-09-02",
+    "count": 0
+   },
+   {
+    "day": "2026-09-03",
+    "count": 0
+   },
+   {
+    "day": "2026-09-04",
+    "count": 0
+   },
+   {
+    "day": "2026-09-05",
+    "count": 0
+   },
+   {
+    "day": "2026-09-06",
+    "count": 0
+   },
+   {
+    "day": "2026-09-07",
+    "count": 0
+   },
+   {
+    "day": "2026-09-08",
+    "count": 0
+   },
+   {
+    "day": "2026-09-09",
+    "count": 0
+   },
+   {
+    "day": "2026-09-10",
+    "count": 0
+   },
+   {
+    "day": "2026-09-11",
+    "count": 0
+   },
+   {
+    "day": "2026-09-12",
+    "count": 0
+   },
+   {
+    "day": "2026-09-13",
+    "count": 0
+   },
+   {
+    "day": "2026-09-14",
+    "count": 0
+   },
+   {
+    "day": "2026-09-15",
+    "count": 0
+   },
+   {
+    "day": "2026-09-16",
+    "count": 0
+   },
+   {
+    "day": "2026-09-17",
+    "count": 0
+   },
+   {
+    "day": "2026-09-18",
+    "count": 0
+   },
+   {
+    "day": "2026-09-19",
+    "count": 0
+   },
+   {
+    "day": "2026-09-20",
+    "count": 0
+   },
+   {
+    "day": "2026-09-21",
+    "count": 0
+   },
+   {
+    "day": "2026-09-22",
+    "count": 0
+   },
+   {
+    "day": "2026-09-23",
+    "count": 0
+   },
+   {
+    "day": "2026-09-24",
+    "count": 0
+   },
+   {
+    "day": "2026-09-25",
+    "count": 0
+   },
+   {
+    "day": "2026-09-26",
+    "count": 0
+   },
+   {
+    "day": "2026-09-27",
+    "count": 0
+   },
+   {
+    "day": "2026-09-28",
+    "count": 0
+   },
+   {
+    "day": "2026-09-29",
+    "count": 1
+   },
+   {
+    "day": "2026-09-30",
+    "count": 0
+   },
+   {
+    "day": "2026-10-01",
+    "count": 0
+   },
+   {
+    "day": "2026-10-02",
+    "count": 0
+   },
+   {
+    "day": "2026-10-03",
+    "count": 0
+   },
+   {
+    "day": "2026-10-04",
+    "count": 1
+   },
+   {
+    "day": "2026-10-05",
+    "count": 2
+   },
+   {
+    "day": "2026-10-06",
+    "count": 1
+   },
+   {
+    "day": "2026-10-07",
+    "count": 0
+   },
+   {
+    "day": "2026-10-08",
+    "count": 0
+   },
+   {
+    "day": "2026-10-09",
+    "count": 0
+   },
+   {
+    "day": "2026-10-10",
+    "count": 1
+   },
+   {
+    "day": "2026-10-11",
+    "count": 0
+   },
+   {
+    "day": "2026-10-12",
+    "count": 0
+   },
+   {
+    "day": "2026-10-13",
+    "count": 2
+   },
+   {
+    "day": "2026-10-14",
+    "count": 0
+   },
+   {
+    "day": "2026-10-15",
+    "count": 1
+   },
+   {
+    "day": "2026-10-16",
+    "count": 1
+   },
+   {
+    "day": "2026-10-17",
+    "count": 0
+   },
+   {
+    "day": "2026-10-18",
+    "count": 0
+   },
+   {
+    "day": "2026-10-19",
+    "count": 1
+   },
+   {
+    "day": "2026-10-20",
+    "count": 0
+   },
+   {
+    "day": "2026-10-21",
+    "count": 0
+   },
+   {
+    "day": "2026-10-22",
+    "count": 0
+   },
+   {
+    "day": "2026-10-23",
+    "count": 0
+   },
+   {
+    "day": "2026-10-24",
+    "count": 1
+   },
+   {
+    "day": "2026-10-25",
+    "count": 0
+   },
+   {
+    "day": "2026-10-26",
+    "count": 1
+   },
+   {
+    "day": "2026-10-27",
+    "count": 1
+   },
+   {
+    "day": "2026-10-28",
+    "count": 0
+   },
+   {
+    "day": "2026-10-29",
+    "count": 0
+   },
+   {
+    "day": "2026-10-30",
+    "count": 1
+   },
+   {
+    "day": "2026-10-31",
+    "count": 1
+   },
+   {
+    "day": "2026-11-01",
+    "count": 0
+   },
+   {
+    "day": "2026-11-02",
+    "count": 0
+   },
+   {
+    "day": "2026-11-03",
+    "count": 0
+   },
+   {
+    "day": "2026-11-04",
+    "count": 0
+   },
+   {
+    "day": "2026-11-05",
+    "count": 1
+   },
+   {
+    "day": "2026-11-06",
+    "count": 2
+   },
+   {
+    "day": "2026-11-07",
+    "count": 0
+   },
+   {
+    "day": "2026-11-08",
+    "count": 1
+   },
+   {
+    "day": "2026-11-09",
+    "count": 0
+   },
+   {
+    "day": "2026-11-10",
+    "count": 0
+   },
+   {
+    "day": "2026-11-11",
+    "count": 0
+   },
+   {
+    "day": "2026-11-12",
+    "count": 0
+   },
+   {
+    "day": "2026-11-13",
+    "count": 0
+   },
+   {
+    "day": "2026-11-14",
+    "count": 1
+   },
+   {
+    "day": "2026-11-15",
+    "count": 0
+   },
+   {
+    "day": "2026-11-16",
+    "count": 0
+   },
+   {
+    "day": "2026-11-17",
+    "count": 0
+   },
+   {
+    "day": "2026-11-18",
+    "count": 1
+   },
+   {
+    "day": "2026-11-19",
+    "count": 0
+   },
+   {
+    "day": "2026-11-20",
+    "count": 2
+   },
+   {
+    "day": "2026-11-21",
+    "count": 1
+   },
+   {
+    "day": "2026-11-22",
+    "count": 1
+   },
+   {
+    "day": "2026-11-23",
+    "count": 26
+   }
+  ]
+ }
+}

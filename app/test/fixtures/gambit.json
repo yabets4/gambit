@@ -1,0 +1,47 @@
+{
+ "conv": "x",
+ "messages": [
+  {
+   "id": 1,
+   "role": "user",
+   "text": "How did my last game go?",
+   "status": "done",
+   "steps": [],
+   "created_at": 1796200000
+  },
+  {
+   "id": 2,
+   "role": "gambit",
+   "text": "**Your last game:** blitz, you were White vs Rival_Two (1106) and lost. Accuracy 67.9 vs their 66.9, so it wasn't a blowout, but you had a big chance early and let it slip.\n\n[game: lichess:demo0000]\n\nTheir queen came out to f6 on move 2, then 3...c6 was already a mistake. The position was begging you to punish it.\n\n**Worst moment: 4.d3**\n\n[board: rnb1kbnr/pp1p1ppp/2p2q2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4 | d2d4]\n\n- **4.d4** keeps about **+2.9** for you. After 4...exd4 5.Bg5! their queen has nowhere good to go.\n- **4.d3** is only **+1.1**: it hands them a free tempo to sort out the queen with ...Qe7 and ...d6.\n\nAgainst a queen that has wandered out early, hit the centre with `d4` and open lines.\n\nWant me to start a Stockfish review of the whole game?",
+   "status": "done",
+   "steps": [
+    {
+     "tool": "gb.games",
+     "label": "Looked through your games",
+     "command": "python gb.py games 1",
+     "allowed": true
+    },
+    {
+     "tool": "gb.game",
+     "label": "Opened a game review",
+     "command": "python gb.py game lichess:demo0000",
+     "allowed": true
+    },
+    {
+     "tool": "sf.check",
+     "label": "Checked a move with Stockfish",
+     "command": "python sf.py check ... d3",
+     "allowed": true
+    },
+    {
+     "tool": "sf.eval",
+     "label": "Asked Stockfish for the evaluation",
+     "command": "python sf.py eval ...",
+     "allowed": true
+    }
+   ],
+   "backend": "opencode",
+   "created_at": 1796200030
+  }
+ ]
+}

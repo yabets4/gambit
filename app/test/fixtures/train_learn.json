@@ -1,0 +1,179 @@
+{
+ "item": {
+  "mode": "learn",
+  "rep_id": 1,
+  "rep_name": "White: Attacking 1.e4",
+  "color": "white",
+  "chapter": "Scotch Gambit",
+  "chapter_intro": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4: you give the d4 pawn back later, but you gain time, aim the bishop at f7 and open lines while Black's king is still in the centre.",
+  "leaf_id": 59,
+  "name": "4...Bc5",
+  "moves": [
+   {
+    "node_id": 1,
+    "ply": 1,
+    "san": "e4",
+    "uci": "e2e4",
+    "comment": "Grab the centre and open lines for the queen and the light-squared bishop.",
+    "title": null,
+    "user": true,
+    "known": true,
+    "due": true
+   },
+   {
+    "node_id": 2,
+    "ply": 2,
+    "san": "e5",
+    "uci": "e7e5",
+    "comment": null,
+    "title": null,
+    "user": false,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 3,
+    "ply": 3,
+    "san": "Nf3",
+    "uci": "g1f3",
+    "comment": "Develop with tempo: the knight hits e5.",
+    "title": null,
+    "user": true,
+    "known": true,
+    "due": true
+   },
+   {
+    "node_id": 4,
+    "ply": 4,
+    "san": "Nc6",
+    "uci": "b8c6",
+    "comment": null,
+    "title": null,
+    "user": false,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 5,
+    "ply": 5,
+    "san": "d4",
+    "uci": "d2d4",
+    "comment": "Strike the centre at once.",
+    "title": null,
+    "user": true,
+    "known": true,
+    "due": true
+   },
+   {
+    "node_id": 6,
+    "ply": 6,
+    "san": "exd4",
+    "uci": "e5d4",
+    "comment": null,
+    "title": null,
+    "user": false,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 7,
+    "ply": 7,
+    "san": "Bc4",
+    "uci": "f1c4",
+    "comment": "The Scotch Gambit. Instead of taking back on d4 you develop and point at f7.",
+    "title": null,
+    "user": true,
+    "known": true,
+    "due": false
+   },
+   {
+    "node_id": 52,
+    "ply": 8,
+    "san": "Bc5",
+    "uci": "f8c5",
+    "comment": "Black keeps the extra pawn with the bishop.",
+    "title": "4...Bc5",
+    "user": false,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 53,
+    "ply": 9,
+    "san": "O-O",
+    "uci": "e1g1",
+    "comment": "Castle, and if Black plays ...Nf6 you are back in the Max Lange with 6.e5.",
+    "title": null,
+    "user": true,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 54,
+    "ply": 10,
+    "san": "d6",
+    "uci": "d7d6",
+    "comment": "Black wants a solid position with ...Nf6 and ...O-O.",
+    "title": null,
+    "user": false,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 55,
+    "ply": 11,
+    "san": "c3",
+    "uci": "c2c3",
+    "comment": "Gambit a second pawn to open the c- and d-files.",
+    "title": null,
+    "user": true,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 56,
+    "ply": 12,
+    "san": "dxc3",
+    "uci": "d4c3",
+    "comment": null,
+    "title": null,
+    "user": false,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 57,
+    "ply": 13,
+    "san": "Nxc3",
+    "uci": "b1c3",
+    "comment": "You have given a pawn for a big lead in development. Plan Qb3 hitting f7, Bg5 and Rad1 against the d6 pawn.",
+    "title": null,
+    "user": true,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 58,
+    "ply": 14,
+    "san": "Nf6",
+    "uci": "g8f6",
+    "comment": null,
+    "title": null,
+    "user": false,
+    "known": false,
+    "due": false
+   },
+   {
+    "node_id": 59,
+    "ply": 15,
+    "san": "Bg5",
+    "uci": "c1g5",
+    "comment": "Pin the knight; e4-e5 is coming.",
+    "title": null,
+    "user": true,
+    "known": false,
+    "due": false
+   }
+  ]
+ }
+}

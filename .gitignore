@@ -1,0 +1,24 @@
+# Hub runtime data (games DB, token, settings) and binaries
+hub/.venv/
+hub/data/
+hub/engines/
+__pycache__/
+*.pyc
+
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+pubspec_overrides.yaml
+
+# Local index
+.semtree/
+
+# Golden test failure output
+app/test/failures/
+
+# Local editor config (machine-specific paths)
+.claude/
