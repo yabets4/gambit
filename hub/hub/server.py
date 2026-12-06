@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from . import config, db, explain, jobs, openings
+from . import config, db, explain, jobs, openings, security
 from .engine import ENGINE, reclassify
 from .review import REVIEW_VERSION
 
@@ -24,23 +24,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-LOCAL_HOSTS = {"127.0.0.1", "::1", "localhost"}
-
-
 @app.middleware("http")
 async def auth(request: Request, call_next):
-    """Same-PC calls are trusted. Other devices must send X-Hub-Token (or be pairing)."""
-    host = request.client.host if request.client else ""
+    """Same-PC calls are trusted; other devices need a device token. See security.py."""
+    if request.method == "OPTIONS":
+        return await call_next(request)      # CORS preflight; CORSMiddleware answers it
     public = request.url.path in ("/api/pair/claim", "/api/ping")
-    if host not in LOCAL_HOSTS and not public and request.headers.get("X-Hub-Token") != config.hub_token():
+    if security.is_local(request):
+        if not security.has_client_header(request):
+            return JSONResponse({"detail": f"missing {security.CLIENT_HEADER} header"}, status_code=403)
+    elif not public and not security.check_token(request.headers.get("X-Hub-Token")):
         return JSONResponse({"detail": "missing or wrong X-Hub-Token"}, status_code=401)
     return await call_next(request)
 
 
-# ---------------- phone pairing ----------------
-# The PC shows a 6-digit code (valid 10 minutes); the phone sends it once and gets the token.
+def _require_local(request: Request, what: str) -> None:
+    if not security.is_local(request):
+        raise HTTPException(403, f"{what} only from the app on this PC")
 
-_pair: Dict[str, Any] = {"code": None, "expires": 0.0, "tries": 0}
+
+# ---------------- phone pairing ----------------
+# The PC shows a 6-digit code (valid 10 minutes); the phone sends it once and gets its own token.
+
+_pair: Dict[str, Any] = {"code": None, "expires": 0.0}
+_pair_limit = security.PairLimiter()
 
 
 def _lan_addresses() -> List[str]:
@@ -62,29 +69,44 @@ def ping() -> Dict[str, str]:
 
 @app.post("/api/pair/start")
 def pair_start(request: Request) -> Dict[str, Any]:
-    host = request.client.host if request.client else ""
-    if host not in LOCAL_HOSTS:
-        raise HTTPException(403, "pairing can only be started on the PC")
-    _pair.update(code=f"{secrets.randbelow(10**6):06d}", expires=time.time() + 600, tries=0)
+    _require_local(request, "pairing can be started")
+    _pair.update(code=f"{secrets.randbelow(10**6):06d}", expires=time.time() + 600)
+    _pair_limit.reset()
     return {"code": _pair["code"], "expires_in": 600, "addresses": _lan_addresses(), "port": 8765}
 
 
 class PairClaim(BaseModel):
     code: str
+    name: Optional[str] = None      # shown in the PC's device list, e.g. "Pixel 8"
 
 
 @app.post("/api/pair/claim")
-def pair_claim(req: PairClaim) -> Dict[str, str]:
+def pair_claim(req: PairClaim, request: Request) -> Dict[str, str]:
+    client = request.client.host if request.client else ""
     if not _pair["code"] or time.time() > _pair["expires"]:
         raise HTTPException(410, "no active pairing code; start pairing on the PC")
-    _pair["tries"] += 1
-    if _pair["tries"] > 5:
-        _pair["code"] = None
-        raise HTTPException(429, "too many tries; start pairing again on the PC")
+    if _pair_limit.blocked(client):
+        raise HTTPException(429, "too many wrong codes from this device; start pairing again on the PC")
     if not secrets.compare_digest(req.code.strip(), _pair["code"]):
+        if _pair_limit.fail(client):
+            _pair["code"] = None
         raise HTTPException(401, "wrong code")
     _pair["code"] = None
-    return {"token": config.hub_token()}
+    return {"token": security.issue_token(req.name or "Phone")}
+
+
+@app.get("/api/devices")
+def devices(request: Request) -> List[Dict[str, Any]]:
+    _require_local(request, "paired devices are listed")
+    return security.list_devices()
+
+
+@app.delete("/api/devices/{device_id}")
+def revoke_device(device_id: str, request: Request) -> Dict[str, bool]:
+    _require_local(request, "devices can be removed")
+    if not security.revoke(device_id):
+        raise HTTPException(404, "no such device")
+    return {"ok": True}
 
 
 @app.on_event("startup")
@@ -122,7 +144,15 @@ def get_settings() -> Dict[str, Any]:
 
 
 @app.put("/api/settings")
-def put_settings(update: Dict[str, Any]) -> Dict[str, Any]:
+def put_settings(update: Dict[str, Any], request: Request) -> Dict[str, Any]:
+    blocked = security.LOCAL_ONLY_SETTINGS & update.keys()
+    if blocked and not security.is_local(request):
+        raise HTTPException(403, f"{', '.join(sorted(blocked))} can only be changed on the PC")
+    if update.get("stockfish_path"):
+        from pathlib import Path
+        p = Path(str(update["stockfish_path"]))
+        if not p.is_file() or "stockfish" not in p.name.lower():
+            raise HTTPException(400, "stockfish_path must be an existing Stockfish executable")
     return config.save_settings(update)
 
 
@@ -472,8 +502,7 @@ def refresh_insights():
 @app.post("/api/shutdown")
 def shutdown_hub(request: Request):
     """The desktop app stops its hub when it closes. Only callers on this PC may."""
-    if (request.client.host if request.client else "") not in LOCAL_HOSTS:
-        raise HTTPException(403, "only the app on this PC can stop the hub")
+    _require_local(request, "the hub can be stopped")
     import os
     import threading
 

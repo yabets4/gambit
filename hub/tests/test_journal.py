@@ -30,6 +30,9 @@ def _review_for(sans):
 
 class JournalTest(unittest.TestCase):
     def setUp(self):
+        # No opening book: with the TSVs downloaded, 2.f4 would be graded Book and left out.
+        self._book = engine._book
+        engine._book = set()
         self.tmp = tempfile.TemporaryDirectory()
         db.DB_PATH = Path(self.tmp.name) / "t.db"
         db._local.conn = None
@@ -41,6 +44,7 @@ class JournalTest(unittest.TestCase):
         db.save_analysis(GAME_ID, _review_for(SANS))
 
     def tearDown(self):
+        engine._book = self._book
         db.conn().close()
         db._local.conn = None
         self.tmp.cleanup()

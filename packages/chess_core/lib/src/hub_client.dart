@@ -34,6 +34,8 @@ class HubClient {
 
   Map<String, String> get _headers => {
         'Content-Type': 'application/json',
+        // The hub refuses same-PC writes without this header, so other websites can't send them.
+        'X-Gambit-Client': 'gambit-app',
         if (token != null && token!.isNotEmpty) 'X-Hub-Token': token!,
       };
 
@@ -104,7 +106,8 @@ class HubClient {
           path == '/api/openings/next' ||
           path.startsWith('/api/puzzles') ||
           path.startsWith('/api/gambit') ||
-          path.startsWith('/api/pair'));
+          path.startsWith('/api/pair') ||
+          path.startsWith('/api/devices'));
 
   static String _key(String path, [Map<String, String>? q]) {
     if (q == null || q.isEmpty) return path;
@@ -335,8 +338,18 @@ class HubClient {
   }
 
   /// Phone: trade the code shown on the PC for the hub token.
-  Future<String> pairClaim(String code) async =>
-      ((await _post('/api/pair/claim', {'code': code})) as Map<String, dynamic>)['token'] as String;
+  /// Trade the PC's 6-digit code for this device's own token. [name] shows in the PC's device list.
+  Future<String> pairClaim(String code, {String? name}) async =>
+      ((await _post('/api/pair/claim', {'code': code, 'name': ?name})) as Map<String, dynamic>)['token']
+          as String;
+
+  /// Devices paired with this PC (only answered on the PC itself).
+  Future<List<PairedDevice>> devices() async => [
+        for (final d in (await _get('/api/devices')) as List) PairedDevice.fromJson(d as Map<String, dynamic>),
+      ];
+
+  /// Revoke a paired device's token; it must pair again.
+  Future<void> revokeDevice(String id) => _delete('/api/devices/${Uri.encodeComponent(id)}');
 
   Future<HubStatus> status() async => HubStatus.fromJson(await _get('/api/status') as Map<String, dynamic>);
 

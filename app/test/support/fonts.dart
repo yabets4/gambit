@@ -16,8 +16,7 @@ Future<void> loadTestFonts() async {
     await loader.load();
   }
 
-  final root = Platform.environment['FLUTTER_ROOT'] ?? 'D:/flutter';
-  final bundled = '$root/bin/cache/artifacts/material_fonts';
+  final bundled = '${flutterRoot()}/bin/cache/artifacts/material_fonts';
   if (Platform.isWindows) {
     await family('Segoe UI', [
       'C:/Windows/Fonts/segoeui.ttf',
@@ -31,4 +30,18 @@ Future<void> loadTestFonts() async {
     ]);
   }
   await family('MaterialIcons', ['$bundled/MaterialIcons-Regular.otf']);
+}
+
+/// The Flutter SDK folder: `FLUTTER_ROOT` if set, else found from the running test binary
+/// (`<sdk>/bin/cache/artifacts/engine/<platform>/flutter_tester`).
+String flutterRoot() {
+  final env = Platform.environment['FLUTTER_ROOT'];
+  if (env != null && env.isNotEmpty) return env.replaceAll(r'\', '/');
+  Directory? d = File(Platform.resolvedExecutable).parent;
+  for (var i = 0; i < 8 && d != null; i++) {
+    if (Directory('${d.path}/bin/cache/artifacts').existsSync()) return d.path.replaceAll(r'\', '/');
+    final parent = d.parent;
+    d = parent.path == d.path ? null : parent;
+  }
+  throw StateError('Flutter SDK not found: set FLUTTER_ROOT to the SDK folder.');
 }

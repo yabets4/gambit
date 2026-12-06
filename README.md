@@ -72,7 +72,7 @@ and [Stockfish](https://stockfishchess.org/download/) extracted into `hub/engine
 cd hub
 python -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
-.\start_hub.ps1 -LocalOnly
+.\start_hub.ps1
 ```
 
 **2. Run the app** (in a second terminal)
@@ -87,7 +87,9 @@ flutter run -d windows
 **Optional:** sign in to the Antigravity CLI (`agy`) for the coach, or install
 [Ollama](https://ollama.com) with `qwen2.5:3b` for offline explanations.
 
-**Phone:** start the hub without `-LocalOnly`, then pair with the six-digit code shown on the PC.
+**Phone:** turn on **Settings > Allow phones to connect** in the desktop app (or start the hub with
+`.\start_hub.ps1 -Lan`), then pair with the six-digit code shown on the PC. Each phone gets its own
+token, and you can remove a phone from the same Settings page.
 
 ## 🧠 Under the hood
 
@@ -114,7 +116,10 @@ flutter run -d windows
 - Your database stays in `hub/data/` on your PC.
 - The hub contacts chess.com and Lichess for games and opening data. The coaching agent sends the
   positions and game data it reads to its model provider.
-- Requests from the same PC are trusted. Other devices need a pairing token.
+- The hub listens only on this PC unless you allow phones to connect.
+- Requests from the same PC are trusted only when they name a local host and carry the app's
+  header, so websites cannot drive the hub. Other devices need their own pairing token, which
+  the PC can revoke. The engine path and Ollama address can only be changed on the PC.
 - Traffic is plain HTTP. Use a trusted network or a VPN such as Tailscale, and never expose port
   8765 to the internet.
 

@@ -25,6 +25,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/fonts.dart' show flutterRoot;
+
 Future<void> _loadFonts() async {
   Future<void> family(String name, List<String> files) async {
     final loader = FontLoader(name);
@@ -43,8 +45,7 @@ Future<void> _loadFonts() async {
   ]);
   await family('Segoe UI Symbol', ['C:/Windows/Fonts/seguisym.ttf']);
   await family('Consolas', ['C:/Windows/Fonts/consola.ttf']);
-  final flutterRoot = Platform.environment['FLUTTER_ROOT'] ?? 'D:/flutter';
-  await family('MaterialIcons', ['$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
+  await family('MaterialIcons', ['${flutterRoot()}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
 }
 
 HubClient _client() => HubClient(

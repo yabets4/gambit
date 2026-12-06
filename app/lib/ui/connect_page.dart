@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:chess_core/chess_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,6 +21,13 @@ class _ConnectPageState extends State<ConnectPage> {
   bool _busy = false;
   String? _error;
 
+  /// Name shown in the PC's paired-device list.
+  static String _deviceName() {
+    final host = Platform.localHostname;
+    final os = Platform.isAndroid ? 'Android' : Platform.isIOS ? 'iPhone' : Platform.operatingSystem;
+    return host.isEmpty || host == 'localhost' ? '$os phone' : '$host ($os)';
+  }
+
   Future<void> _connect() async {
     final url = AppState.normalizeAddress(_address.text);
     if (url.isEmpty || _code.text.trim().length != 6) {
@@ -34,7 +43,7 @@ class _ConnectPageState extends State<ConnectPage> {
       if (!await probe.ping()) {
         throw Exception('No Gambit hub at $url. Is the PC on, on the same Wi-Fi, and the hub started?');
       }
-      final token = await probe.pairClaim(_code.text.trim());
+      final token = await probe.pairClaim(_code.text.trim(), name: _deviceName());
       if (!mounted) return;
       await AppScope.of(context).setHub(url, token);
     } catch (e) {

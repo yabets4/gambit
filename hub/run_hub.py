@@ -24,6 +24,5 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     if args.lan:
-        config.hub_token()  # make sure it exists
         print("LAN mode: pair phones from the app (Settings > Pair a phone).")
     uvicorn.run("hub.server:app", host="0.0.0.0" if args.lan else "127.0.0.1", port=args.port)

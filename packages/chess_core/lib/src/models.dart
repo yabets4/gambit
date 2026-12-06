@@ -227,6 +227,22 @@ class HubJob {
   bool get active => status == 'queued' || status == 'running';
 }
 
+/// A phone or laptop paired with the PC. Each has its own token, which the PC can revoke.
+class PairedDevice {
+  PairedDevice({required this.id, required this.name, required this.created, this.lastSeen});
+
+  factory PairedDevice.fromJson(Map<String, dynamic> j) => PairedDevice(
+        id: j['id'] as String,
+        name: j['name'] as String? ?? 'Device',
+        created: (j['created'] as num?)?.toInt() ?? 0,
+        lastSeen: (j['last_seen'] as num?)?.toInt(),
+      );
+
+  final String id, name;
+  final int created;      // unix seconds
+  final int? lastSeen;    // unix seconds; null = never used since pairing
+}
+
 class Explanation {
   Explanation({required this.template, required this.coach, required this.validatorDropped, this.backend, this.agentError});
 

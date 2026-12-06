@@ -20,12 +20,62 @@ class HubGate extends StatefulWidget {
 
 enum _Phase { starting, ready, failed }
 
-class _HubGateState extends State<HubGate> with WindowListener {
-  static const hubDir = r'D:\learn\hub';
+/// The hub folder: `GAMBIT_HUB_DIR` if set, else the nearest `hub/run_hub.py` above the app's
+/// executable or the working folder (a source checkout runs the exe from `app/build/...`).
+String? findHubDir() {
+  final env = Platform.environment['GAMBIT_HUB_DIR'];
+  if (env != null && File('$env${Platform.pathSeparator}run_hub.py').existsSync()) return env;
+  final sep = Platform.pathSeparator;
+  for (final start in [File(Platform.resolvedExecutable).parent, Directory.current]) {
+    Directory? d = start.absolute;
+    for (var i = 0; i < 10 && d != null; i++) {
+      if (File('${d.path}${sep}hub${sep}run_hub.py').existsSync()) return '${d.path}${sep}hub';
+      final parent = d.parent;
+      d = parent.path == d.path ? null : parent;
+    }
+  }
+  return null;
+}
 
+/// The venv's Python: pythonw.exe (no console) on Windows, bin/python elsewhere.
+String hubPython(String hubDir) {
+  final sep = Platform.pathSeparator;
+  return Platform.isWindows
+      ? '$hubDir$sep.venv${sep}Scripts${sep}pythonw.exe'
+      : '$hubDir$sep.venv${sep}bin${sep}python';
+}
+
+class _HubGateState extends State<HubGate> with WindowListener {
   _Phase _phase = _Phase.starting;
   String _step = 'Connecting to the hub…';
   bool _closing = false;
+  int _restarts = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final n = AppScope.of(context).hubRestarts;
+    if (n != _restarts) {
+      _restarts = n;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _restart());
+    }
+  }
+
+  /// Phone access changed: stop the hub and start it again with the new listen address.
+  Future<void> _restart() async {
+    final hub = AppScope.of(context).hub;
+    setState(() {
+      _phase = _Phase.starting;
+      _step = 'Restarting the hub…';
+    });
+    try {
+      await hub.shutdownHub().timeout(const Duration(seconds: 3));
+    } catch (_) {}
+    for (var i = 0; i < 20 && await hub.ping(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+    if (mounted) await _start();
+  }
 
   @override
   void initState() {
@@ -50,17 +100,21 @@ class _HubGateState extends State<HubGate> with WindowListener {
       _step = 'Connecting to the hub…';
     });
     if (await state.hub.ping()) return _ready();
-    final python = '$hubDir\\.venv\\Scripts\\pythonw.exe';
-    if (!File(python).existsSync()) {
+    final hubDir = findHubDir();
+    final python = hubDir == null ? null : hubPython(hubDir);
+    if (hubDir == null || !File(python!).existsSync()) {
       setState(() {
         _phase = _Phase.failed;
-        _step = 'The hub is not installed at $hubDir.';
+        _step = hubDir == null
+            ? 'Could not find the hub folder. Set GAMBIT_HUB_DIR to the folder that holds run_hub.py.'
+            : 'The hub has no Python environment yet. In $hubDir run: python -m venv .venv, then install requirements.txt.';
       });
       return;
     }
     setState(() => _step = 'Starting the hub…');
     try {
-      await Process.start(python, ['run_hub.py', '--lan'], workingDirectory: hubDir, mode: ProcessStartMode.detached);
+      await Process.start(python, ['run_hub.py', if (state.allowPhones) '--lan'],
+          workingDirectory: hubDir, mode: ProcessStartMode.detached);
     } catch (e) {
       setState(() {
         _phase = _Phase.failed;

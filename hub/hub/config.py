@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-import secrets
+import os
 import threading
 from pathlib import Path
 from typing import Any, Dict
@@ -69,19 +69,16 @@ def save_settings(update: Dict[str, Any]) -> Dict[str, Any]:
     return current
 
 
-def hub_token() -> str:
-    """Token other devices (phone, laptop) must send. Localhost needs none."""
-    _ensure_dirs()
-    if not TOKEN_PATH.exists():
-        TOKEN_PATH.write_text(secrets.token_urlsafe(24), encoding="utf-8")
-    return TOKEN_PATH.read_text(encoding="utf-8").strip()
-
-
 def find_stockfish(settings: Dict[str, Any]) -> str:
     configured = settings.get("stockfish_path") or ""
     if configured and Path(configured).exists():
         return configured
-    for exe in sorted(ENGINES_DIR.rglob("stockfish*.exe")) + sorted(ENGINES_DIR.rglob("stockfish*")):
-        if exe.is_file() and (exe.suffix in (".exe", "")):
+    windows = os.name == "nt"
+    for exe in sorted(ENGINES_DIR.rglob("stockfish*")):
+        if not exe.is_file():
+            continue
+        if windows and exe.suffix.lower() == ".exe":
+            return str(exe)
+        if not windows and exe.suffix == "" and os.access(exe, os.X_OK):
             return str(exe)
     return ""

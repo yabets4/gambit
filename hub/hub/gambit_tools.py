@@ -159,7 +159,8 @@ def jobs(n: int = 8) -> str:
 
 def _hub(method: str, path: str, body: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     import requests
-    r = requests.request(method, HUB_URL + path, json=body, timeout=20)
+    r = requests.request(method, HUB_URL + path, json=body, timeout=20,
+                         headers={"X-Gambit-Client": "gambit-tools"})
     if r.status_code >= 400:
         try:
             detail = r.json().get("detail")

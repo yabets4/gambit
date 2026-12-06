@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hub:
+    name: Hub (Python)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: hub/requirements.txt
+      - run: pip install -r requirements.txt httpx
+      # The tests use canned evaluations, so no Stockfish is needed on the runner.
+      - run: python -m unittest discover tests -v
+
+  chess_core:
+    name: chess_core (Dart)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/chess_core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.7"
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: dart analyze --fatal-warnings
+      - run: dart test
+
+  app:
+    name: App (Flutter)
+    # Goldens are rendered with Windows fonts (Segoe UI), so they only match on Windows.
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.7"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - name: Upload golden diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: app/test/failures/
+          if-no-files-found: ignore

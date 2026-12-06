@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:chess_core/chess_core.dart' show PairedDevice;
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
@@ -46,6 +47,7 @@ class _SettingsPageState extends State<SettingsPage> {
   List<String> _pairAddresses = const [];
   int _pairLeft = 0;
   Timer? _pairTimer;
+  List<PairedDevice> _devices = const [];
 
   @override
   void initState() {
@@ -61,6 +63,25 @@ class _SettingsPageState extends State<SettingsPage> {
     if (_loaded) return;
     _loaded = true;
     _loadHubSettings();
+    if (!AppState.isPhone) _loadDevices();
+  }
+
+  Future<void> _loadDevices() async {
+    try {
+      final d = await AppScope.of(context).hub.devices();
+      if (mounted) setState(() => _devices = d);
+    } catch (_) {
+      // Older hub without device tokens, or not reachable: the list stays empty.
+    }
+  }
+
+  Future<void> _revokeDevice(PairedDevice d) async {
+    try {
+      await AppScope.of(context).hub.revokeDevice(d.id);
+      await _loadDevices();
+    } catch (e) {
+      setState(() => _error = friendlyError(e, doing: 'remove the device'));
+    }
   }
 
   @override
@@ -521,7 +542,22 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
       ];
 
-  List<Widget> _pairRows(bool phone) => [
+  List<Widget> _pairRows(bool phone) {
+    final app = AppScope.of(context);
+    return [
+        _row(phone,
+            label: 'Allow phones to connect',
+            hint: 'Lets paired phones reach this PC over your network. Off: only this PC can use the hub.',
+            control: Align(
+              alignment: phone ? Alignment.centerLeft : Alignment.centerRight,
+              child: Switch(
+                value: app.allowPhones,
+                onChanged: (v) {
+                  if (!v) setState(() => _pairCode = null);
+                  app.setAllowPhones(v);
+                },
+              ),
+            )),
         _row(phone,
             label: 'Pair a phone',
             hint: 'Open Gambit on the phone and enter an address and the code. All analysis still runs on this PC.',
@@ -529,7 +565,7 @@ class _SettingsPageState extends State<SettingsPage> {
               alignment: phone ? Alignment.centerLeft : Alignment.centerRight,
               child: Pressable(
                 child: FilledButton.tonalIcon(
-                  onPressed: _startPairing,
+                  onPressed: app.allowPhones ? _startPairing : null,
                   icon: const Icon(Icons.qr_code_2_rounded, size: 18),
                   label: Text(_pairCode == null ? 'Show code' : 'New code'),
                 ),
@@ -580,12 +616,40 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                 ),
         ),
+        for (final d in _devices)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
+            child: Row(children: [
+              const Icon(Icons.smartphone_rounded, size: 18, color: Palette.muted),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(d.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                  Text(d.lastSeen == null ? 'Not used yet' : 'Last seen ${_ago(d.lastSeen!)}',
+                      style: const TextStyle(color: Palette.muted, fontSize: 12.5)),
+                ]),
+              ),
+              TextButton(
+                onPressed: () => _revokeDevice(d),
+                child: const Text('Remove', style: TextStyle(color: Palette.loss)),
+              ),
+            ]),
+          ),
         const Padding(
           padding: EdgeInsets.fromLTRB(16, 12, 16, 14),
           child: Text('Away from home? Install Tailscale on both devices and use the PC\'s Tailscale address.',
               style: TextStyle(color: Palette.muted, fontSize: 12.5, height: 1.35)),
         ),
       ];
+  }
+
+  static String _ago(int unixSeconds) {
+    final s = DateTime.now().millisecondsSinceEpoch ~/ 1000 - unixSeconds;
+    if (s < 120) return 'just now';
+    if (s < 7200) return '${s ~/ 60} min ago';
+    if (s < 172800) return '${s ~/ 3600} h ago';
+    return '${s ~/ 86400} days ago';
+  }
 }
 
 /// One choice in the coach picker: icon, title, short line; selected gets an accent ring.

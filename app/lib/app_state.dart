@@ -141,6 +141,23 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     syncNow(force: true);
   }
 
+  // ---------------- phone access (desktop) ----------------
+
+  /// Desktop: whether the hub also listens on the network so paired phones can connect.
+  /// Off by default; then only this PC can reach it.
+  bool get allowPhones => _prefs.getBool('allowPhones') ?? false;
+
+  /// Bumped when the hub must restart with new options; HubGate watches it.
+  int get hubRestarts => _hubRestarts;
+  int _hubRestarts = 0;
+
+  Future<void> setAllowPhones(bool value) async {
+    if (value == allowPhones) return;
+    await _prefs.setBool('allowPhones', value);
+    _hubRestarts++;
+    notifyListeners();
+  }
+
   Future<void> disconnect() async {
     await _prefs.remove('hubUrl');
     await _prefs.remove('hubToken');

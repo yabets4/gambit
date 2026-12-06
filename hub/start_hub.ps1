@@ -1,6 +1,6 @@
-# Start the chess trainer hub on this PC.
-#   .\start_hub.ps1             phone/laptop can connect too (after pairing in the app)
-#   .\start_hub.ps1 -LocalOnly  only this PC can connect
-param([switch]$LocalOnly)
+# Start the Gambit hub on this PC.
+#   .\start_hub.ps1        only this PC can connect
+#   .\start_hub.ps1 -Lan   paired phones/laptops can connect too
+param([switch]$Lan)
 Set-Location $PSScriptRoot
-if ($LocalOnly) { .\.venv\Scripts\python.exe run_hub.py } else { .\.venv\Scripts\python.exe run_hub.py --lan }
+if ($Lan) { .\.venv\Scripts\python.exe run_hub.py --lan } else { .\.venv\Scripts\python.exe run_hub.py }
