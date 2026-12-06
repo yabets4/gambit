@@ -1,8 +1,12 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
+import '../update_checker.dart';
 import 'board_look_picker.dart';
 import 'theme.dart';
 
@@ -252,6 +256,12 @@ class _SettingsPageState extends State<SettingsPage> {
                             'not yet sent to the PC; the rest downloads again on the next sync.',
                         control: _storageControl(app, phone)),
                   ]),
+                _group('About', [
+                  _row(phone,
+                      label: 'App version',
+                      hint: 'Checks the latest release on GitHub. You install the update yourself.',
+                      control: const _UpdateControl()),
+                ]),
               ]),
             ),
           ),
@@ -630,4 +640,86 @@ class _CoachTile extends StatelessWidget {
           ]),
         ),
       );
+}
+
+/// Version label plus a "Check for updates" button. Result shows inline; a new release opens in the browser.
+class _UpdateControl extends StatefulWidget {
+  const _UpdateControl();
+
+  @override
+  State<_UpdateControl> createState() => _UpdateControlState();
+}
+
+class _UpdateControlState extends State<_UpdateControl> {
+  final _checker = UpdateChecker();
+  String _current = '';
+  bool _busy = false;
+  String? _message;
+  ReleaseInfo? _release;
+
+  @override
+  void initState() {
+    super.initState();
+    PackageInfo.fromPlatform().then((p) {
+      if (mounted) setState(() => _current = p.version);
+    }).catchError((_) {});
+  }
+
+  @override
+  void dispose() {
+    _checker.close();
+    super.dispose();
+  }
+
+  Future<void> _check() async {
+    setState(() {
+      _busy = true;
+      _message = null;
+      _release = null;
+    });
+    try {
+      final r = await _checker.check(_current, assetSuffixes: UpdateChecker.assetSuffixesFor(Platform.operatingSystem));
+      if (!mounted) return;
+      setState(() {
+        _release = r.latest;
+        _message = r.hasUpdate ? 'Version ${r.latest!.version} is available.' : "You're on the latest version.";
+      });
+    } on UpdateCheckException catch (e) {
+      if (mounted) setState(() => _message = e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _open(String url) async {
+    final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    if (!ok && mounted) setState(() => _message = 'Could not open the browser.');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      Text(_current.isEmpty ? '…' : 'v$_current', style: const TextStyle(color: Palette.muted, fontSize: 13)),
+      const SizedBox(height: 8),
+      OutlinedButton(
+        onPressed: _busy || _current.isEmpty ? null : _check,
+        child: _busy
+            ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+            : const Text('Check for updates'),
+      ),
+      if (_message != null) ...[
+        const SizedBox(height: 8),
+        Text(_message!, style: const TextStyle(color: Palette.muted, fontSize: 12.5)),
+      ],
+      if (_release != null) ...[
+        const SizedBox(height: 8),
+        FilledButton(
+          onPressed: () => _open(_release!.assetUrl ?? _release!.url),
+          child: Text(_release!.assetUrl == null ? 'Open release page' : (Platform.isAndroid ? 'Download APK' : 'Download update')),
+        ),
+        if (_release!.assetUrl != null)
+          TextButton(onPressed: () => _open(_release!.url), child: const Text('Release notes')),
+      ],
+    ]);
+  }
 }
