@@ -1,0 +1,121 @@
+[Event "Scotch Gambit"]
+{ 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4: you give the d4 pawn back later, but you gain time, aim the bishop at f7 and open lines while Black's king is still in the centre. }
+1. e4 { Grab the centre and open lines for the queen and the light-squared bishop. } e5 2. Nf3 { Develop with tempo: the knight hits e5. } Nc6 3. d4 { Strike the centre at once. } exd4 4. Bc4 { The Scotch Gambit. Instead of taking back on d4 you develop and point at f7. } Nf6 5. O-O { [[Max Lange / Modern attack]] Castle first and let Black grab e4: the e-file opens straight at Black's king. } Nxe4 { The main line: Black grabs the centre pawn. } 6. Re1 { Pin the knight against the king's file. } d5 { The only good defence: give back material to finish development. } 7. Bxd5 { Take with the bishop, attacking the pinned knight on e4. } Qxd5 8. Nc3 { Hit the queen and the pinned knight at the same time. } Qa5 { The queen stays out of the line of the rook and keeps an eye on e5 and d2. } 9. Nxe4 Be6 { Black blocks the e-file. Now the knights jump forward. } 10. Neg5 { Aim at the bishop on e6 and the f7 square. } O-O-O 11. Nxe6 fxe6 12. Rxe6 { You have won back the pawn. Black's king is on c8 and your pieces are active; follow up with Bd2 and Qe2. } *
+
+[Event "Scotch Gambit"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3 Qh5 { [[Queen to h5]] The queen sits on the kingside. } 9. Nxe4 Be6 10. Bg5 { Develop with tempo against the queen's defender: Bf6 or Be7 now loses time. } Bd6 11. Nxd6+ cxd6 12. Bf4 { The d6 pawn is weak and Black cannot castle short easily. Play Qd2 and Rad1 and hit d6. } *
+
+[Event "Scotch Gambit"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O Bc5 { [[Max Lange main line]] Black protects d4 with the bishop. This is the famous Max Lange Attack. } 6. e5 { Kick the knight. } d5 { Counter-attack the bishop: the right reply. 6...Ng4? 7.Bf4 is just bad for Black. } 7. exf6 dxc4 8. Re1+ { Check on the open file before Black can castle. } Be6 9. Ng5 { Attack the pinned bishop on e6 a third time. } Qd5 { Black defends e6 with the queen. } 10. Nc3 { Gain a tempo on the queen. } Qf5 11. Nce4 { The knight jumps toward f6 and the d6 square. } O-O-O 12. g4 { Kick the queen off the defence of e6. } Qe5 13. Nxe6 fxe6 14. fxg7 { The pawn is one step from queening. } Rhg8 15. Bh6 { Protect the g7 pawn. Black has extra pawns in the centre but your g7 pawn ties Black's rooks down. } *
+
+[Event "Scotch Gambit"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 { [[4...Bc5]] Black keeps the extra pawn with the bishop. } 5. O-O { Castle, and if Black plays ...Nf6 you are back in the Max Lange with 6.e5. } d6 { Black wants a solid position with ...Nf6 and ...O-O. } 6. c3 { Gambit a second pawn to open the c- and d-files. } dxc3 7. Nxc3 { You have given a pawn for a big lead in development. Plan Qb3 hitting f7, Bg5 and Rad1 against the d6 pawn. } Nf6 8. Bg5 { Pin the knight; e4-e5 is coming. } *
+
+[Event "Scotch Gambit"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ { [[4...Bb4+]] Black checks to disturb your development. } 5. c3 { Gambit spirit: offer another pawn. } dxc3 6. bxc3 Ba5 7. O-O { Castle first. Then Qb3 hitting f7, Ba3 stopping Black from castling, and e4-e5 at the right moment. } *
+
+[Event "Scotch Gambit"]
+1. e4 e5 2. Nf3 d6 { [[Philidor Defence]] Black chooses a passive set-up. } 3. d4 { Take the centre. } exd4 4. Nxd4 Nf6 5. Nc3 Be7 6. Bf4 { Aim at d6 and prepare queenside castling. } O-O 7. Qd2 { Next comes O-O-O, f3 and g4-g5: castle on opposite sides and storm Black's king with pawns. } *
+
+[Event "Scotch Gambit"]
+1. e4 e5 2. Nf3 Nf6 { [[Petrov Defence]] Black mirrors you. } 3. Nxe5 { Take the pawn. Do not fall for 3...Nxe4? 4.Qe2! when Black's knight is pinned. } d6 4. Nf3 Nxe4 5. Nc3 { Trade knights and castle long. } Nxc3 6. dxc3 { The open d-file and quick O-O-O give you attacking chances: Be3, Qd2, O-O-O and h4. } *
+
+[Event "Scotch Gambit"]
+1. e4 e5 2. Nf3 f5 { [[Latvian Gambit]] A risky counter-gambit. } 3. Nxe5 { Centralise the knight. } Qf6 4. d4 d6 5. Nc4 { Retreat with an attack-ready knight. } fxe4 6. Nc3 { Hit e4 and develop. Black's king has no safe home and the e4 pawn is weak; follow with Ne3 or Bg5 ideas. } *
+
+[Event "Smith-Morra Gambit"]
+{ 1.e4 c5 2.d4 cxd4 3.c3: give a pawn for fast development and open c- and d-files. Standard set-up: Nc3, Nf3, Bc4, O-O, Qe2, Rd1. }
+1. e4 c5 2. d4 { The Morra: open the centre right away. } cxd4 3. c3 { Offer the pawn. } dxc3 4. Nxc3 { [[Main line]] Develop the knight to its best square. } Nc6 5. Nf3 d6 6. Bc4 { The bishop eyes f7. } e6 { Black closes the diagonal of your bishop. } 7. O-O Nf6 8. Qe2 { The standard set-up: queen to e2 and rook to d1 against the d6 pawn. } Be7 9. Rd1 { Pressure on the d-file. } e5 { Black stops e4-e5. } 10. h3 { Keep Black's bishop out of g4. } O-O 11. Be3 { Complete development; Rac1 next. Your pieces are active and Black is cramped. } *
+
+[Event "Smith-Morra Gambit"]
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 Nf6 { [[6...Nf6? and e4-e5]] Black develops naturally, but this allows a strike in the centre. } 7. e5 { Hit the knight. } Nxe5 { Black grabs a pawn and walks into a trap. } 8. Nxe5 dxe5 9. Bxf7+ { Bishop takes with check, uncovering the d-file. } Kxf7 10. Qxd8 { The queen on d8 was protected only by the king. You win the queen. } *
+
+[Event "Smith-Morra Gambit"]
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 Nf6 7. e5 dxe5 { The better capture. } 8. Qxd8+ Nxd8 9. Nb5 { Threatens Nc7+. You win back the pawn with an active position. } *
+
+[Event "Smith-Morra Gambit"]
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 e6 6. Bc4 Qc7 7. O-O Nf6 8. Qe2 Ng4 9. Nb5 { The right answer: first chase the queen from the b8-h2 diagonal. } Qb8 10. h3 { Now h3 is safe because the queen no longer sees h2. The knight must go back. } *
+
+[Event "Smith-Morra Gambit"]
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 a6 { [[6...a6]] A flexible set-up with ...Nf6 and ...Bg4. } 7. O-O Nf6 8. Qe2 Bg4 9. Rd1 { Pressure on d6. } e6 10. h3 { Ask the bishop at once: after ...Bxf3 Qxf3 you get the bishop pair and Bf1 or Bb3 keeps your pieces safe. } *
+
+[Event "Smith-Morra Gambit"]
+1. e4 c5 2. d4 cxd4 3. c3 Nf6 { [[Declined with 3...Nf6]] Black declines and attacks e4. } 4. e5 Nd5 5. cxd4 { Take back the pawn: you have a strong pawn centre. } d6 6. Nf3 Nc6 7. Bc4 { Hit the knight on d5. } Nb6 8. Bb5 { Pin the c6 knight and keep the pressure on d6 and e5. } *
+
+[Event "Smith-Morra Gambit"]
+1. e4 c5 2. d4 cxd4 3. c3 d5 { [[Declined with 3...d5]] } 4. exd5 Qxd5 5. cxd4 { You get a free centre. } Nc6 6. Nf3 e6 7. Nc3 { Gain a tempo on the queen. } Qd6 8. Bc4 Nf6 9. O-O { Next d4-d5 can open the centre against Black's king. } *
+
+[Event "Smith-Morra Gambit"]
+1. e4 c5 2. d4 cxd4 3. c3 d3 { [[3...d3]] Black gives the pawn back to keep your knight off c3. } 4. Bxd3 Nc6 5. Nf3 d6 6. O-O { Normal development with c3-c4 and Nc3 next. Your centre gives you the easier game. } *
+
+[Event "Milner-Barry Gambit"]
+{ French Advance with a piece of attacking history: 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Bd3 and you give the d4 pawn for speed and attack. }
+1. e4 e6 2. d4 d5 3. e5 { The Advance Variation: grab space and cramp Black. } c5 4. c3 { Support d4. } Nc6 5. Nf3 Qb6 6. Bd3 { The Milner-Barry Gambit: develop and let d4 go. } cxd4 7. cxd4 Bd7 { [[Main line]] Black prepares to take on d4. } 8. O-O Nxd4 9. Nxd4 Qxd4 10. Nc3 { You are a pawn down but ahead in development. Black's queen will be chased around. } Qxe5 { Greedy: Black takes a second pawn. } 11. Re1 { Hit the queen on the open e-file. } Qb8 12. Nxd5 { Win back a pawn with a crushing position: the knight is untouchable. } Bd6 13. Qg4 { Hit g7. Black's king is stuck in the centre. } *
+
+[Event "Milner-Barry Gambit"]
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Bd7 8. O-O Nxd4 9. Nxd4 Qxd4 10. Nc3 a6 { [[10...a6]] Black stops Nb5 and keeps one pawn. } 11. Qe2 { Protect e5 and prepare Kh1 and f4. } Ne7 12. Kh1 { Get off the a7-g1 diagonal before playing f4. } Nc6 13. f4 { Support e5 and prepare f5. You have a big lead in development. } *
+
+[Event "Milner-Barry Gambit"]
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Nxd4 { [[The Bb5+ trap]] Black takes too early. } 8. Nxd4 Qxd4 9. Bb5+ { A discovered attack: the bishop checks and the queen on d1 hits Black's queen on d4. } *
+
+[Event "Milner-Barry Gambit"]
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Bd7 { [[5...Bd7]] Black waits with ...Qb6. } 6. Be2 { Solid: protect d4 indirectly by keeping c3 and Nf3. } Nge7 7. Na3 { Head for c2 to defend d4 again. } cxd4 8. cxd4 Nf5 9. Nc2 { d4 is safe. Next Bd3, O-O and play on the kingside with g4 when the knight on f5 drops back. } *
+
+[Event "Caro-Kann: Tal Attack"]
+{ Advance Caro-Kann with g4: kick Black's bishop and storm the kingside with pawns. }
+1. e4 c6 2. d4 d5 3. e5 { The Advance: Black's light-squared bishop will come to f5. } Bf5 4. Nc3 { Prepare g4 with the knight ready for e2. } e6 5. g4 { Chase the bishop. } Bg6 6. Nge2 { The knight goes to f4 to hunt the bishop. } c5 { Black hits the centre. } 7. h4 { Threaten h5 trapping the bishop. } h5 8. Nf4 { Pressure on g6 and h5. } Bh7 9. Nxh5 { Win a pawn and open the h-file for your rook. } *
+
+[Event "Caro-Kann: Tal Attack"]
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 e6 5. g4 Bg6 6. Nge2 f6 { [[6...f6]] Black attacks your e5 pawn. } 7. h4 { Threaten h5 trapping the bishop. } fxe5 8. h5 Bf7 9. dxe5 { Huge space on the kingside. Nf4 and Bd3 come next. } *
+
+[Event "Caro-Kann: Tal Attack"]
+1. e4 c6 2. d4 d5 3. e5 c5 { [[3...c5]] Black hits the centre at once. } 4. dxc5 { Take and hold the pawn. } Nc6 5. Bb5 { Pin the knight to win time. } e6 6. Be3 { Protect the c5 pawn. Nf3, c3 and Nbd2 come next. } *
+
+[Event "Caro-Kann: Tal Attack"]
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 Qb6 { [[4...Qb6]] Black hits b2. } 5. g4 { Chase the bishop first. } Bd7 6. Na4 { Hit the queen. Then c3 and Nc5 for queenside play. } *
+
+[Event "Scandinavian"]
+{ 1.e4 d5 2.exd5: develop with tempo against Black's queen and castle on the other side. }
+1. e4 d5 2. exd5 Qxd5 3. Nc3 { Gain a tempo on the queen. } Qa5 { [[3...Qa5]] The main line. } 4. d4 Nf6 5. Nf3 Bf5 6. Bc4 { Aim at f7 and e6. } e6 7. Bd2 { The bishop breaks the pin and unpins the c3 knight. } c6 8. Qe2 { Prepare long castling. } Bb4 9. O-O-O { Opposite castling: your rook hits d-file and d4-d5 or Ne5 + g4 come next. } Nbd7 10. a3 { Ask the bishop. } *
+
+[Event "Scandinavian"]
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd6 { [[3...Qd6]] } 4. d4 Nf6 5. Nf3 a6 6. Be3 { Develop and prepare Qd2 and O-O-O. } *
+
+[Event "Scandinavian"]
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd8 { [[3...Qd8]] } 4. d4 Nf6 5. Nf3 Bg4 6. h3 { Make the bishop decide at once. } Bxf3 7. Qxf3 { You have the two bishops. } c6 8. Be3 { Then O-O-O and g4 against Black's king. } *
+
+[Event "Scandinavian"]
+1. e4 d5 2. exd5 Nf6 { [[2...Nf6]] Black wants the pawn back with the knight. } 3. d4 Nxd5 4. c4 { Chase the knight and grab the centre. } Nb6 5. Nf3 g6 6. Nc3 Bg7 7. Be3 { Then Qd2, Bh6 and a kingside attack. } *
+
+[Event "Scandinavian"]
+1. e4 d5 2. exd5 Nf6 3. d4 Bg4 { [[Portuguese Gambit]] } 4. f3 { Kick the bishop. } Bf5 5. Bb5+ { Disrupt Black before the pawn can be won back. } Nbd7 6. c4 { Hold the extra pawn. } e6 7. dxe6 Bxe6 8. d5 Bf5 9. Nc3 { You keep the extra pawn and a big centre. } *
+
+[Event "Pirc: 150 Attack"]
+{ Vs the Pirc and Modern: Be3, Qd2, f3, Bh6 and a pawn storm with h4-h5. }
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 { The 150 Attack: Qd2 and Bh6 to trade Black's best defender. } Bg7 5. Qd2 c6 { [[5...c6]] Black prepares ...b5. } 6. f3 { Protect e4 and stop ...Ng4. } b5 7. Nge2 Nbd7 8. Bh6 { Trade off the bishop on g7, Black's key defender. } Bxh6 9. Qxh6 Bb7 10. a3 { Stop ...b4 kicking the c3 knight. } e5 11. O-O-O { Castle and play h4-h5. } *
+
+[Event "Pirc: 150 Attack"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O { [[5...O-O]] Black castles into the attack. } 6. Bh6 { Trade the defender. } e5 7. Bxg7 Kxg7 8. O-O-O { Next: f3, g4, h4-h5 with the rooks behind the pawns. } *
+
+[Event "Pirc: 150 Attack"]
+1. e4 g6 { [[Modern 1...g6]] } 2. d4 Bg7 3. Nc3 d6 4. Be3 Nf6 5. Qd2 { Same set-up as against the Pirc. } c6 6. f3 { Then Bh6 and O-O-O. } *
+
+[Event "Alekhine: Four Pawns"]
+{ 1.e4 Nf6 2.e5: kick the knight around and build a huge centre with c4 and f4. }
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 { Kick the knight again. } Nb6 5. f4 { The Four Pawns Attack: maximum space. } dxe5 6. fxe5 Nc6 7. Be3 { Protect d4. } Bf5 8. Nc3 e6 9. Nf3 Be7 10. d5 { [[Main line]] Break through in the centre. } exd5 11. cxd5 Nb4 12. Nd4 Bd7 13. e6 { Open lines around Black's king. } fxe6 14. dxe6 Bc6 15. Qg4 { Huge attacking chances: Black's king is in the centre. } *
+
+[Event "Alekhine: Four Pawns"]
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4 g6 { [[5...g6]] } 6. Nc3 Bg7 7. Be3 O-O 8. c5 { Kick the knight off b6 straight away: it has no good square, and h4-h5 can follow. } *
+
+[Event "Alekhine: Four Pawns"]
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4 Bf5 { [[5...Bf5]] } 6. Nc3 dxe5 7. fxe5 e6 8. Nf3 Nc6 9. Be3 { Same structure as the main line. } *
+
+[Event "Rare replies"]
+{ Quick answers to offbeat first moves. }
+1. e4 Nc6 { [[1...Nc6]] } 2. d4 d5 3. e5 { Grab space. } Bf5 4. Nf3 e6 5. Be2 { Simple development, then O-O and c3. } *
+
+[Event "Rare replies"]
+1. e4 b6 { [[1...b6 Owen]] } 2. d4 Bb7 3. Bd3 { Protect e4. } e6 4. Nf3 c5 5. c3 { A solid centre; then O-O and Qe2. } *
+
+[Event "Rare replies"]
+1. e4 a6 { [[1...a6]] } 2. d4 b5 3. Nf3 Bb7 4. Bd3 { Then O-O, a4 and Re1. } *

@@ -1,0 +1,123 @@
+[Event "Two Knights Defence"]
+{ 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6: counter-attack e4 at once instead of defending. Against 4.Ng5 you gambit a pawn for fast, active pieces. }
+1. e4 e5 { Fight for the centre and open lines for your pieces. } 2. Nf3 Nc6 { Defend e5 with a developing move. } 3. Bc4 Nf6 { The Two Knights: hit e4 straight away. } 4. Ng5 { White attacks f7. } d5 { [[4.Ng5 d5 main line]] Block the bishop. } 5. exd5 Na5 { Never 5...Nxd5? 6.Nxf7! (the Fried Liver). Chase the bishop instead. } 6. Bb5+ c6 7. dxc6 bxc6 { You are a pawn down but your pieces fly out with tempo. } 8. Be2 h6 { Kick the knight. } 9. Nf3 e4 { Kick it again. } 10. Ne5 Bd6 { Challenge the knight. } 11. d4 exd3 12. Nxd3 Qc7 { Threaten ...Bxh2 and ...O-O with ...Rd8 and ...Bf5: lots of play for the pawn. } *
+
+[Event "Two Knights Defence"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nh3 { [[9.Nh3 Steinitz]] } Bc5 { Develop and aim at f2. } 10. d3 O-O { Next ...Nb7-d6 or ...f5 to attack. You have the initiative. } *
+
+[Event "Two Knights Defence"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Qf3 { [[8.Qf3 Bogoljubov]] The queen hits c6 and f7. } Rb8 { Defend with tempo ideas against b2. } 9. Bd3 h6 10. Ne4 Nd5 { Your knights get great squares and ...g6, ...Bg7 or ...f5 come next. } *
+
+[Event "Two Knights Defence"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. d3 { [[6.d3]] } h6 7. Nf3 e4 { Kick the knight. } 8. Qe2 Nxc4 9. dxc4 Bc5 { Develop with ideas of ...O-O and ...Bg4. Lots of activity for the pawn. } *
+
+[Event "Two Knights Defence"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 { [[4.d4]] } exd4 5. O-O Nxe4 { Take the centre pawn. } 6. Re1 d5 { Give back material to finish development. } 7. Bxd5 Qxd5 8. Nc3 Qa5 { Keep the queen safe off the e-file. } 9. Nxe4 Be6 { Block the e-file. } 10. Neg5 O-O-O { Castle and get your king to safety. } 11. Nxe6 fxe6 12. Rxe6 Bd6 { Develop: your extra d-pawn and active pieces make the game even. } *
+
+[Event "Two Knights Defence"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. e5 { [[4.d4 exd4 5.e5]] } d5 { Hit the bishop. } 6. Bb5 Ne4 { Centralise. } 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O Bc5 { Develop with tempo against d4. } *
+
+[Event "Two Knights Defence"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 { [[Quiet 4.d3]] } Bc5 { Active bishop aimed at f2. } 5. c3 d6 6. O-O O-O 7. Re1 a6 { Give the bishop a retreat on a7. } 8. Bb3 Ba7 9. h3 h6 10. Nbd2 Re8 { A healthy game; plan ...Be6 and ...d5. } *
+
+[Event "Two Knights Defence"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Nc3 { [[4.Nc3 fork trick]] } Nxe4 { The fork trick: take the pawn because ...d5 forks bishop and knight. } 5. Nxe4 d5 6. Bd3 dxe4 7. Bxe4 Bd6 { Comfortable development and the bishop pair is coming. } *
+
+[Event "Two Knights Defence"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Nc3 Nxe4 5. Bxf7+ { [[Fork trick with 5.Bxf7+]] } Kxf7 6. Nxe4 d5 7. Neg5+ Kg8 { Tuck the king away; ...h6 and ...Kh7 later. You have the two bishops and a big centre. } 8. d3 h6 9. Nh3 Bg4 *
+
+[Event "Schliemann Gambit"]
+{ 3.Bb5 f5!: hit e4 straight away with a pawn. The f-file opens toward White's king. }
+1. e4 e5 2. Nf3 Nc6 3. Bb5 { The Ruy Lopez. } f5 { The Schliemann: counter-attack the centre. } 4. Nc3 { [[4.Nc3 main line]] } fxe4 5. Nxe4 Nf6 { The safer choice: trade the strong knight. } 6. Nxf6+ Qxf6 7. Qe2 Be7 8. Bxc6 dxc6 9. Nxe5 Bf5 { You have the bishop pair and open lines; plan ...O-O-O. } *
+
+[Event "Schliemann Gambit"]
+1. e4 e5 2. Nf3 Nc6 3. Bb5 f5 4. d3 { [[4.d3]] } fxe4 5. dxe4 Nf6 6. O-O Bc5 { Aim at f2 down the open f-file. } 7. Nc3 d6 { Then ...O-O and ...Qe8-h5 or ...Bg4. } *
+
+[Event "Schliemann Gambit"]
+1. e4 e5 2. Nf3 Nc6 3. Bb5 f5 4. d4 { [[4.d4]] } fxe4 5. Nxe5 Nxe5 6. dxe5 c6 { Kick the bishop. } 7. Nc3 cxb5 { Take the piece. } 8. Nxe4 d5 { Give back a little to finish development; you stay a piece for some pawns. } *
+
+[Event "Schliemann Gambit"]
+1. e4 e5 2. Nf3 Nc6 3. Bb5 f5 4. exf5 { [[4.exf5]] } e4 { Kick the knight. } 5. Qe2 Qe7 6. Bxc6 dxc6 7. Nd4 Qe5 { Centralise and hit the knight and f5. } 8. Ne6 Bxe6 9. fxe6 Bd6 { Develop: White's e6 pawn is weak and your pieces come out fast with ...Nf6 and ...O-O. } *
+
+[Event "Scotch and Göring"]
+{ Vs 3.d4: take the pawn, then hit the d4 knight. }
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 { [[Scotch 4.Nxd4]] } Bc5 { Hit the knight at once. } 5. Nxc6 { The main line. } Qf6 { Threatens mate on f2 and keeps the knight trapped. } 6. Qd2 dxc6 7. Nc3 Be6 { Development first; ...Rd8 and ...Ne7 with active play. } *
+
+[Event "Scotch and Göring"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 { [[5.Be3]] } Qf6 { Pressure on d4 and f2. } 6. c3 Nge7 7. Bc4 Ne5 { Hit the bishop. } 8. Be2 Qg6 { Hit g2 and e4. } 9. O-O d6 *
+
+[Event "Scotch and Göring"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nb3 { [[5.Nb3]] } Bb6 6. Nc3 d6 7. Qe2 Nf6 { Normal development; ...O-O and ...Re8 put pressure on e4. } *
+
+[Event "Scotch and Göring"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 { [[Scotch Gambit 4.Bc4]] } Nf6 5. e5 d5 6. Bb5 Ne4 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O Bc5 { The same ideas as in the Two Knights. } *
+
+[Event "Scotch and Göring"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O Nxe4 { [[4.Bc4 Nf6 5.O-O]] Transposes to the 4.d4 Two Knights line. } 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3 Qa5 9. Nxe4 Be6 10. Neg5 O-O-O 11. Nxe6 fxe6 12. Rxe6 Bd6 *
+
+[Event "Scotch and Göring"]
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. c3 { [[Göring Gambit 4.c3]] } d5 { Strike back in the centre instead of grabbing. } 5. exd5 Qxd5 6. cxd4 Bg4 { Pin the knight that defends d4. } 7. Be2 Bb4+ 8. Nc3 Bxf3 9. Bxf3 Qc4 { Stop White from castling; easy play against the isolated d-pawn. } *
+
+[Event "Four Knights"]
+{ 3.Nc3 Nf6: when White plays 4.Bb5, the Rubinstein Countergambit 4...Nd4! takes over the initiative. }
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 { [[4.Bb5 Rubinstein]] } Nd4 { The Rubinstein: ignore the threat to e5 and hit the bishop. } 5. Nxd4 exd4 6. e5 dxc3 7. exf6 Qxf6 { Grab back the material. } 8. dxc3 Qe5+ 9. Qe2 Qxe2+ 10. Bxe2 d5 { A comfortable endgame for you: the bishop pair is coming. } *
+
+[Event "Four Knights"]
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. O-O { [[5.O-O]] } Nxb5 6. Nxb5 c6 7. Nc3 d6 { Then ...Be7, ...O-O with the bishop pair. } *
+
+[Event "Four Knights"]
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 { [[5.Ba4]] } Bc5 { Develop with threats against f2. } 6. Nxe5 O-O 7. Nd3 Bb6 { Lots of play for the pawn: ...d5 or ...Re8 next. } *
+
+[Event "Four Knights"]
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4 { [[Scotch Four Knights]] } exd4 5. Nxd4 Bb4 { Pin and pressure e4. } 6. Nxc6 bxc6 7. Bd3 d5 8. exd5 cxd5 9. O-O O-O 10. Bg5 c6 { Solid centre and an active bishop. } *
+
+[Event "Four Knights"]
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bc4 { [[4.Bc4]] } Nxe4 { The fork trick again. } 5. Nxe4 d5 6. Bd3 dxe4 7. Bxe4 Bd6 *
+
+[Event "Vienna"]
+{ 2.Nc3 Nf6: meet the Vienna with active play in the centre. }
+1. e4 e5 2. Nc3 Nf6 3. f4 { [[Vienna Gambit 3.f4]] } d5 { Strike in the centre at once. } 4. fxe5 Nxe4 5. Nf3 Be7 { Then ...O-O and ...f6 to open the f-file. } 6. d4 O-O 7. Bd3 f5 8. exf6 Bxf6 9. O-O Nc6 *
+
+[Event "Vienna"]
+1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. exd5 { [[4.exd5]] } Nxd5 5. fxe5 Nxc3 6. bxc3 Qh4+ { Chase the king. } 7. Ke2 Bg4+ 8. Nf3 Nc6 { Development with threats; White's king is stuck in the centre. } *
+
+[Event "Vienna"]
+1. e4 e5 2. Nc3 Nf6 3. Bc4 { [[Frankenstein-Dracula]] } Nxe4 { Grab the pawn. } 4. Qh5 Nd6 { Defend f7. } 5. Bb3 Nc6 { Offer the rook! } 6. Nb5 g6 7. Qf3 f5 8. Qd5 Qe7 9. Nxc7+ Kd8 10. Nxa8 b6 { The knight on a8 is trapped. You will win it back with ...Bb7 and have a huge centre. } *
+
+[Event "Vienna"]
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nxe4 4. Nxe4 { [[3.Bc4 Nxe4 4.Nxe4]] } d5 { Fork bishop and knight. } 5. Bd3 dxe4 6. Bxe4 Bd6 { Comfortable development. } *
+
+[Event "Vienna"]
+1. e4 e5 2. Nc3 Nf6 3. g3 { [[3.g3]] } d5 4. exd5 Nxd5 5. Bg2 Nxc3 6. bxc3 Bd6 { Then ...O-O and ...Nc6 with a good centre. } *
+
+[Event "Vienna"]
+1. e4 e5 2. Nc3 Nf6 3. Nf3 { [[3.Nf3]] Back into the Four Knights. } Nc6 4. Bb5 Nd4 *
+
+[Event "King's Gambit"]
+{ 2.f4 exf4 3.Nf3 d5: take the pawn, then hit back in the centre and develop fast. }
+1. e4 e5 2. f4 exf4 { Accept. } 3. Nf3 { [[3.Nf3 d5 modern]] } d5 { Open lines before White sets up. } 4. exd5 Nf6 5. Bb5+ c6 6. dxc6 Nxc6 { Easy development; ...Bd6 and ...O-O, and the f4 pawn cramps White. } 7. d4 Bd6 8. O-O O-O *
+
+[Event "King's Gambit"]
+1. e4 e5 2. f4 exf4 3. Nf3 d5 4. exd5 Nf6 5. Bc4 { [[5.Bc4]] } Nxd5 6. O-O Be7 7. d4 O-O { Then ...Be6 and ...Nd7; your pawn on f4 is useful. } *
+
+[Event "King's Gambit"]
+1. e4 e5 2. f4 exf4 3. Nf3 d5 4. exd5 Nf6 5. c4 { [[5.c4]] } c6 { Undermine the d5 pawn. } 6. d4 Bb4+ 7. Nc3 cxd5 { Good activity and pressure on White's centre. } *
+
+[Event "King's Gambit"]
+1. e4 e5 2. f4 exf4 3. Bc4 { [[Bishop's Gambit 3.Bc4]] } Nf6 4. Nc3 c6 { Prepare ...d5. } 5. Bb3 d5 6. exd5 cxd5 7. d4 Bd6 { Strong centre and a useful f4 pawn. } *
+
+[Event "Other 2nd moves"]
+{ Quick, active answers to the rest. }
+1. e4 e5 2. Bc4 { [[Bishop's Opening]] } Nf6 3. d3 c6 { Prepare ...d5. } 4. Nf3 d5 5. Bb3 Bd6 *
+
+[Event "Other 2nd moves"]
+1. e4 e5 2. d4 { [[Centre Game]] } exd4 3. Qxd4 Nc6 { Develop with tempo. } 4. Qe3 Nf6 5. Nc3 Bb4 6. Bd2 O-O 7. O-O-O Re8 { Hit e4; ...d5 can blow the centre open. } *
+
+[Event "Other 2nd moves"]
+1. e4 e5 2. d4 exd4 3. c3 { [[Danish Gambit]] } d5 { Decline sensibly: hit back in the centre. } 4. exd5 Qxd5 5. cxd4 Nc6 6. Nf3 Bg4 7. Be2 Bb4+ 8. Nc3 Bxf3 9. Bxf3 Qc4 *
+
+[Event "Other 2nd moves"]
+1. e4 e5 2. Nf3 Nc6 3. c3 { [[Ponziani]] } Nf6 { Hit e4 since c3 took the knight's best square. } 4. d4 Nxe4 5. d5 Ne7 6. Nxe5 Ng6 { Trade off White's active knight. } *
+
+[Event "Other 2nd moves"]
+1. e4 e5 2. Qh5 { [[2.Qh5]] } Nc6 { Defend e5. } 3. Bc4 g6 { Stop mate on f7 and kick the queen. } 4. Qf3 Nf6 { Block the queen and develop. } 5. Ne2 Bg7 { You will gain more time hitting the queen later with ...Nd4. } *
