@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:chess_core/chess_core.dart';
 import 'package:dartchess/dartchess.dart' show Chess, Setup;
+import 'package:http/http.dart' as http;
 import 'package:shelf/shelf.dart';
 import 'package:test/test.dart';
 
@@ -216,5 +217,41 @@ void main() {
       phone.db.close();
       pc.db.close();
     });
+
+    test('a paired phone syncs: offline answers reach the PC, unpairing brings the PC data back', () async {
+      final pc = _setup(), phone = _setup();
+      pc.db.run("INSERT INTO puzzles (id, game_id, ply, fen, color, played_san, cls, solution_uci, solution_san, line_json, created_at) "
+          "VALUES ('lichess:g1#7', 'lichess:g1', 7, '8/8/8/8/8/8/8/K6k w - - 0 1', 'white', 'Ka2', 'blunder', 'a1b1', 'Kb1', '[\"Kb1\"]', 1)");
+      final link = _Switch(InProcessClient(pc.api));
+      final paired = HubClient(baseUrl: 'http://pc', client: link, offline: OfflineStore(MemoryStore()));
+      expect((await paired.allPuzzles()).single.id, 'lichess:g1#7'); // online: the phone keeps a copy
+
+      link.up = false; // the phone leaves the house
+      await paired.submitPuzzle('lichess:g1#7', 3);
+      expect(paired.pendingChanges, 1);
+
+      link.up = true;
+      await paired.syncNow(force: true);
+      expect(paired.pendingChanges, 0);
+      expect(pc.db.one("SELECT reps FROM puzzles WHERE id = 'lichess:g1#7'")!['reps'], 1);
+
+      // unpair: the PC's data lands in the phone's own database
+      importBundle(phone.db, await paired.exportBundle());
+      expect(phone.db.one("SELECT reps FROM puzzles WHERE id = 'lichess:g1#7'")?['reps'], 1);
+      pc.db.close();
+      phone.db.close();
+    });
   });
+}
+
+/// A link to the PC that can be cut.
+class _Switch extends http.BaseClient {
+  _Switch(this.inner);
+  final http.Client inner;
+  bool up = true;
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    if (!up) throw const SocketException('PC unreachable');
+    return inner.send(request);
+  }
 }
