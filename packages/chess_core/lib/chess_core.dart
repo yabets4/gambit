@@ -4,13 +4,20 @@
 library;
 
 export 'src/analysis.dart';
+export 'src/explorer_service.dart';
 export 'src/gambit.dart';
+export 'src/importers.dart';
 export 'src/metrics.dart';
+export 'src/metrics_service.dart';
 export 'src/models.dart';
 export 'src/hub_client.dart';
 export 'src/journal.dart';
+export 'src/journal_service.dart';
 export 'src/move_class.dart';
 export 'src/offline.dart';
 export 'src/openings.dart';
+export 'src/openings_service.dart';
+export 'src/puzzle_service.dart';
 export 'src/replay.dart';
 export 'src/review.dart';
+export 'src/store.dart';

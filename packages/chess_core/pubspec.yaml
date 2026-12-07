@@ -7,8 +7,10 @@ environment:
   sdk: ^3.13.5
 
 dependencies:
+  crypto: ^3.0.8
   dartchess: ^0.15.0
   http: ^1.6.0
+  sqlite3: ^3.9.3
 
 dev_dependencies:
   lints: ^6.0.0
