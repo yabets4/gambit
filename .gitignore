@@ -22,3 +22,8 @@ app/test/failures/
 
 # Local editor config (machine-specific paths)
 .claude/
+
+# archived Python hub: local data, venv and engines stay out of git
+archive/python-hub/hub/.venv/
+archive/python-hub/hub/data/
+archive/python-hub/hub/engines/
