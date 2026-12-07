@@ -8,6 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'engine/mobile_engine.dart';
+import 'key_store.dart';
 
 /// Everything Gambit needs on this device, with no PC and no Python: the database, the engine
 /// (cache, Lichess cloud, then Stockfish), the job queue and the API the pages talk to.
@@ -15,7 +16,7 @@ import 'engine/mobile_engine.dart';
 /// On the desktop it also runs the server for paired phones and for the coding agents on this
 /// PC (loopback only, unless the user allows phones).
 class LocalBackend {
-  LocalBackend._(this.dir, this.db, this.engine, this.jobs, this.api, this.pairing);
+  LocalBackend._(this.dir, this.db, this.engine, this.jobs, this.api, this.pairing, this.keys, this.coach);
 
   final Directory dir;
   final GambitDb db;
@@ -23,6 +24,10 @@ class LocalBackend {
   final JobQueue jobs;
   final GambitApi api;
   final PairingService? pairing;
+
+  /// The coach's API keys (secure storage).
+  final KeyStore keys;
+  final GambitCoach coach;
   HubServer? _server;
   Set<String> _book = const {};
 
@@ -56,13 +61,18 @@ class LocalBackend {
     final pairing = isPhone ? null : PairingService(db);
     late final LocalBackend backend;
     final jobs = JobQueue(db, engine: engine, importer: GameImporter(userAgent: userAgent), book: () => backend._book);
-    final api = GambitApi(db,
+    final explorer = ExplorerService(db, userAgent: userAgent);
+    final keys = await KeyStore.open();
+    final coach = GambitCoach(db,
         engine: engine,
         jobs: jobs,
-        explorer: ExplorerService(db, userAgent: userAgent),
-        pairing: pairing,
-        lanAddresses: lanAddresses);
-    backend = LocalBackend._(dir, db, engine, jobs, api, pairing);
+        tools: CoachTools(db, engine: engine, jobs: jobs, explorer: explorer),
+        apiKey: keys.key,
+        // the coding agents run only on a PC, in sandboxes under the app's folder
+        workDir: isPhone ? null : Directory('${dir.path}${sep}agents'));
+    final api = GambitApi(db,
+        engine: engine, jobs: jobs, explorer: explorer, coach: coach, pairing: pairing, lanAddresses: lanAddresses);
+    backend = LocalBackend._(dir, db, engine, jobs, api, pairing, keys, coach);
     await backend._seedCourses();
     await backend.startEngine();
     backend._loadBook(); // in the background: grading treats moves as Book once it is loaded

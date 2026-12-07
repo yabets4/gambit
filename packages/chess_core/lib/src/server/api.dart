@@ -48,6 +48,15 @@ abstract class CoachBackend {
   List<Map<String, dynamic>> conversations();
   List<Map<String, dynamic>> messages(String conv);
   void deleteConversation(String conv);
+
+  /// The secret the coding agents' tool scripts send (null where there are none).
+  String? get toolToken;
+
+  /// Ask the selected coach a tiny question: {ok, backend, text} or {ok: false, error}.
+  Future<Map<String, dynamic>> test();
+
+  /// Run a sandbox tool command (`sf eval <fen>`, `gb games 5`) for a coding agent.
+  Future<String> runTool(String tool, List<String> args);
 }
 
 class GambitApi {
@@ -243,6 +252,8 @@ class GambitApi {
         return {'job_id': _coach().buildCourse(topic, color, b['name'] as String?)};
       case (_, ['openings', 'repertoires', final ids, ...final rest]):
         return _repertoire(m, int.tryParse(ids) ?? -1, rest, b);
+      case ('POST', ['agent', 'test']):
+        return await _coach().test();
       case ('GET', ['agent']):
         return coach?.status() ?? {'selected': db.settings()['coach_backend'], 'opencode': {'installed': false}, 'agy': {'installed': false}};
       case ('GET', ['explorer']):
@@ -276,6 +287,15 @@ class GambitApi {
         }
         if (db.getAnalysis(id) == null) _requireEngine();
         return {'job_id': _coach().gameInsight(id), 'insight': null};
+
+      case ('POST', ['tools', 'run']):
+        if (!local) throw ApiError(403, 'not allowed');
+        final args = b['args'];
+        return {
+          'text': await _coach().runTool('${b['tool'] ?? ''}', [
+            if (args is List) for (final a in args) '$a' else if (args is String) args,
+          ]),
+        };
 
       // ---------------- Gambit chat ----------------
       case ('POST', ['gambit', 'send']):

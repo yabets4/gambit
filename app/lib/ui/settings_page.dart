@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:chess_core/chess_core.dart' show PairedDevice;
+import 'package:chess_core/chess_core.dart' show PairedDevice, coachProviders;
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -35,8 +35,13 @@ class _SettingsPageState extends State<SettingsPage> {
   final _nodes = TextEditingController();
   final _token = TextEditingController();
   final _ocModel = TextEditingController();
-  late final _fields = [_chesscom, _lichess, _model, _nodes, _token, _ocModel];
-  String _backend = 'agy';
+  final _apiKey = TextEditingController();
+  final _baseUrl = TextEditingController();
+  late final _fields = [_chesscom, _lichess, _model, _nodes, _token, _ocModel, _apiKey, _baseUrl];
+  String _backend = 'none';
+  bool _testing = false;
+  String? _testResult;
+  bool _testOk = false;
   String? _error;
   bool _loaded = false;
   bool _ready = false;
@@ -111,7 +116,12 @@ class _SettingsPageState extends State<SettingsPage> {
         'token': _token.text.trim(),
         'ocModel': _ocModel.text.trim(),
         'backend': _backend,
+        'apiKey': _apiKey.text.trim(),
+        'baseUrl': _baseUrl.text.trim(),
       };
+
+  static const _apiProviders = {'openai', 'anthropic', 'gemini'};
+  static const _allBackends = {'none', 'openai', 'anthropic', 'gemini', 'agy', 'opencode'};
 
   bool get _dirty {
     if (!_ready) return false;
@@ -125,10 +135,12 @@ class _SettingsPageState extends State<SettingsPage> {
       setState(() {
         _chesscom.text = h['chesscom_username'] as String? ?? '';
         _lichess.text = h['lichess_username'] as String? ?? '';
-        _model.text = h['ollama_model'] as String? ?? '';
+        _model.text = h['coach_model'] as String? ?? '';
+        _baseUrl.text = h['coach_base_url'] as String? ?? '';
         _nodes.text = '${h['review_nodes'] ?? ''}';
         _token.text = h['lichess_token'] as String? ?? '';
-        _backend = const {'agy', 'opencode', 'local'}.contains(h['coach_backend']) ? h['coach_backend'] as String : 'agy';
+        _backend = _allBackends.contains(h['coach_backend']) ? h['coach_backend'] as String : 'none';
+        _apiKey.text = _keyFor(_backend);
         _ocModel.text = h['opencode_model'] as String? ?? '';
         _baseline = _snapshot();
         _ready = true;
@@ -142,10 +154,17 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _save() async {
     setState(() => _saving = true);
     try {
-      await AppScope.of(context).hub.saveSettings({
+      final app = AppScope.of(context);
+      // API keys stay on this device, in secure storage: never in the settings, never sent to a PC
+      final keys = app.local?.keys;
+      if (keys != null && !app.paired && _apiProviders.contains(_backend) && _apiKey.text.trim() != _baseline['apiKey']) {
+        await keys.setKey(_backend, _apiKey.text);
+      }
+      await app.hub.saveSettings({
         'chesscom_username': _chesscom.text.trim(),
         'lichess_username': _lichess.text.trim(),
-        'ollama_model': _model.text.trim(),
+        'coach_model': _model.text.trim(),
+        if (!app.paired) 'coach_base_url': _baseUrl.text.trim(),
         'coach_backend': _backend,
         if (_ocModel.text.trim().isNotEmpty) 'opencode_model': _ocModel.text.trim(),
         'lichess_token': _token.text.trim(),
@@ -176,7 +195,9 @@ class _SettingsPageState extends State<SettingsPage> {
       _nodes.text = b['nodes'] ?? '';
       _token.text = b['token'] ?? '';
       _ocModel.text = b['ocModel'] ?? '';
-      _backend = b['backend'] ?? 'agy';
+      _backend = b['backend'] ?? 'none';
+      _apiKey.text = b['apiKey'] ?? '';
+      _baseUrl.text = b['baseUrl'] ?? '';
     });
   }
 
@@ -238,26 +259,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       label: 'Lichess', hint: 'Leave empty to skip.',
                       control: _field(_lichess, 'username')),
                 ]),
-                _group('Coach', [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      const Text('Coach brain', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5)),
-                      const SizedBox(height: 3),
-                      const Text('Agents check every idea with Stockfish before explaining it.',
-                          style: TextStyle(color: Palette.muted, fontSize: 12.5, height: 1.35)),
-                      const SizedBox(height: 12),
-                      _coachPicker(phone),
-                    ]),
-                  ),
-                  if (_backend == 'opencode')
-                    _row(phone,
-                        label: 'OpenCode model', hint: 'provider/model',
-                        control: _field(_ocModel, 'opencode/deepseek-v4.1-flash-free')),
-                  _row(phone,
-                      label: 'Offline model', hint: 'Ollama model used when no agent is picked or one fails.',
-                      control: _field(_model, 'e.g. qwen2.5:3b')),
-                ]),
+                _group('Coach', _coachRows(app, phone)),
                 _group('Engine', [
                   _row(phone,
                       label: 'Stockfish nodes', hint: 'Per position in a review. Higher is stronger and slower.',
@@ -365,26 +367,127 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
       );
 
-  Widget _coachPicker(bool phone) {
-    const opts = [
-      ('agy', 'Antigravity', 'Agent on the PC', Icons.auto_awesome_rounded),
-      ('opencode', 'OpenCode', 'Agent, pick a model', Icons.terminal_rounded),
-      ('local', 'Offline', 'Small local model', Icons.cloud_off_rounded),
+  String _keyFor(String backend) => AppScope.of(context).local?.keys.key(backend) ?? '';
+
+  void _pickBackend(String v) => setState(() {
+        if (_apiProviders.contains(v) && v != _backend) {
+          _apiKey.text = _keyFor(v);
+          if (_backend != v) _model.text = '';
+        }
+        _backend = v;
+        _testResult = null;
+      });
+
+  Future<void> _testCoach() async {
+    if (_dirty) await _save();
+    if (!mounted) return;
+    setState(() {
+      _testing = true;
+      _testResult = null;
+    });
+    try {
+      final r = await AppScope.of(context).hub.testCoach();
+      setState(() {
+        _testOk = r['ok'] == true;
+        _testResult = _testOk ? '${r['text']}' : '${r['error']}';
+      });
+    } catch (e) {
+      setState(() {
+        _testOk = false;
+        _testResult = friendlyError(e, doing: 'ask the coach');
+      });
+    } finally {
+      if (mounted) setState(() => _testing = false);
+    }
+  }
+
+  List<Widget> _coachRows(AppState app, bool phone) {
+    final api = _apiProviders.contains(_backend);
+    final def = coachProviders[_backend];
+    return [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Text('Coach brain', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5)),
+          const SizedBox(height: 3),
+          const Text('Explains moves, builds courses and chats as Gambit. It checks every idea with Stockfish first. '
+              'Reviews, puzzles and drills work without one.',
+              style: TextStyle(color: Palette.muted, fontSize: 12.5, height: 1.35)),
+          const SizedBox(height: 12),
+          _coachPicker(app, phone),
+        ]),
+      ),
+      if (api && app.paired)
+        _row(phone,
+            label: 'API key',
+            hint: 'The coach runs on your PC. Add the key in Gambit on the PC.',
+            control: const SizedBox.shrink()),
+      if (api && !app.paired)
+        _row(phone,
+            label: 'API key',
+            hint: _backend == 'openai'
+                ? 'Kept in this device\'s secure storage. Leave empty for a local server like Ollama.'
+                : 'Kept in this device\'s secure storage, never synced.',
+            control: _field(_apiKey, _backend == 'anthropic' ? 'sk-ant-…' : (_backend == 'gemini' ? 'AIza…' : 'sk-…'), secret: true)),
+      if (api)
+        _row(phone, label: 'Model', hint: 'Leave empty for ${def!.model}.', control: _field(_model, def.model)),
+      if (_backend == 'openai' && !app.paired)
+        _row(phone,
+            label: 'Server URL',
+            hint: 'Any OpenAI-compatible API: OpenRouter, DeepSeek, Groq, or http://localhost:11434/v1 for Ollama.',
+            control: _field(_baseUrl, 'https://api.openai.com/v1')),
+      if (_backend == 'opencode')
+        _row(phone,
+            label: 'OpenCode model', hint: 'provider/model',
+            control: _field(_ocModel, 'opencode/deepseek-v4.1-flash-free')),
+      if (_backend != 'none')
+        _row(phone,
+            label: 'Check the coach',
+            hint: _testResult ?? 'Saves, then asks the coach one short question.',
+            control: Align(
+              alignment: phone ? Alignment.centerLeft : Alignment.centerRight,
+              child: Pressable(
+                child: OutlinedButton.icon(
+                  onPressed: _testing ? null : _testCoach,
+                  icon: _testing
+                      ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                      : Icon(_testResult == null ? Icons.bolt_rounded : (_testOk ? Icons.check_circle_rounded : Icons.error_outline_rounded),
+                          size: 16, color: _testResult == null ? null : (_testOk ? Palette.win : Palette.loss)),
+                  label: Text(_testing ? 'Asking…' : 'Test'),
+                ),
+              ),
+            )),
+    ];
+  }
+
+  Widget _coachPicker(AppState app, bool phone) {
+    final agentsLocked = !app.agentsAvailable;
+    final opts = [
+      ('none', 'Off', 'No AI', Icons.do_not_disturb_on_outlined, false),
+      ('openai', 'OpenAI-compatible', 'OpenAI, OpenRouter, Ollama…', Icons.hub_rounded, false),
+      ('anthropic', 'Anthropic', 'Claude, with your key', Icons.auto_awesome_rounded, false),
+      ('gemini', 'Gemini', 'Google, with your key', Icons.diamond_outlined, false),
+      ('agy', 'Antigravity', agentsLocked ? 'Pair your PC to unlock' : 'Agent on the PC', Icons.rocket_launch_rounded, agentsLocked),
+      ('opencode', 'OpenCode', agentsLocked ? 'Pair your PC to unlock' : 'Agent, pick a model', Icons.terminal_rounded, agentsLocked),
     ];
     final tiles = [
-      for (final (v, title, sub, icon) in opts)
+      for (final (v, title, sub, icon, locked) in opts)
         _CoachTile(
           title: title,
           subtitle: sub,
-          icon: icon,
+          icon: locked ? Icons.lock_outline_rounded : icon,
           selected: _backend == v,
-          onTap: () => setState(() => _backend = v),
+          enabled: !locked,
+          onTap: () => _pickBackend(v),
         ),
     ];
     if (phone) {
       return Column(spacing: 8, crossAxisAlignment: CrossAxisAlignment.stretch, children: tiles);
     }
-    return Row(spacing: 10, children: [for (final t in tiles) Expanded(child: t)]);
+    return Column(spacing: 10, children: [
+      for (var i = 0; i < tiles.length; i += 3)
+        Row(spacing: 10, children: [for (final t in tiles.sublist(i, i + 3)) Expanded(child: t)]),
+    ]);
   }
 
   Widget _saveBar(bool show) {
@@ -703,15 +806,18 @@ class _CoachTile extends StatelessWidget {
     required this.icon,
     required this.selected,
     required this.onTap,
+    this.enabled = true,
   });
   final String title, subtitle;
   final IconData icon;
-  final bool selected;
+  final bool selected, enabled;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Pressable(
-        onTap: onTap,
+  Widget build(BuildContext context) => Opacity(
+        opacity: enabled ? 1 : 0.5,
+        child: Pressable(
+        onTap: enabled ? onTap : null,
         scale: 0.98,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
@@ -736,6 +842,7 @@ class _CoachTile extends StatelessWidget {
             ),
           ]),
         ),
+      ),
       );
 }
 

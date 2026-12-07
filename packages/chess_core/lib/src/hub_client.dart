@@ -361,6 +361,13 @@ class HubClient {
 
   Future<HubStatus> status() async => HubStatus.fromJson(await _get('/api/status') as Map<String, dynamic>);
 
+  /// Which coaches exist and which one is selected (`/api/agent`).
+  Future<Map<String, dynamic>> coachStatus() async => (await _get('/api/agent')) as Map<String, dynamic>;
+
+  /// Ask the selected coach a tiny question to check it works: {ok, backend, text | error}.
+  Future<Map<String, dynamic>> testCoach() async =>
+      (await _send(_http.post(_u('/api/agent/test'), headers: _headers), timeout: const Duration(seconds: 120))) as Map<String, dynamic>;
+
   Future<Map<String, dynamic>> settings() async => (await _get('/api/settings')) as Map<String, dynamic>;
 
   Future<Map<String, dynamic>> saveSettings(Map<String, dynamic> update) async =>

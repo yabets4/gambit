@@ -90,6 +90,11 @@ class HubServer {
     } else if (!_publicPaths.contains(path) && !pairing.check(req.headers[tokenHeader])) {
       return _json(401, {'detail': 'missing or wrong X-Hub-Token'});
     }
+    if (path == '/api/tools/run') {
+      // the coding agents' sandbox scripts: this PC only, with the secret written into the sandbox
+      final token = api.coach?.toolToken;
+      if (!local || token == null || req.headers['x-tool-token'] != token) return _json(403, {'detail': 'not allowed'});
+    }
     if ((req.contentLength ?? 0) > maxBodyBytes) return _json(413, {'detail': 'request too large'});
     Object? body;
     final raw = await req.readAsString();

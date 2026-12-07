@@ -173,6 +173,24 @@ void main() {
       expect(bad.$1, 400);
     });
 
+    test('the agent tool endpoint needs this PC and the sandbox secret', () async {
+      final engine = EngineService(t.db, local: FakeEngine(), useCloud: false);
+      final jobs = JobQueue(t.db, engine: engine);
+      final coach = GambitCoach(t.db, engine: engine, jobs: jobs, tools: CoachTools(t.db, engine: engine, jobs: jobs));
+      t.api.coach = coach;
+      final body = {'tool': 'gb', 'args': ['me']};
+      const h = {'x-gambit-client': 'gambit-tools'};
+      expect((await _call(server, _req('POST', '/api/tools/run', headers: h, body: body))).$1, 403);
+      expect((await _call(server, _req('POST', '/api/tools/run', headers: {...h, 'x-tool-token': 'guess'}, body: body))).$1, 403);
+      final token = t.pairing.issueToken('Phone');
+      final remote = await _call(server, _req('POST', '/api/tools/run',
+          ip: '192.168.1.20', host: '192.168.1.5:8765', headers: {...h, 'x-hub-token': token, 'x-tool-token': coach.toolToken}, body: body));
+      expect(remote.$1, 403);
+      final ok = await _call(server, _req('POST', '/api/tools/run', headers: {...h, 'x-tool-token': coach.toolToken}, body: body));
+      expect(ok.$1, 200);
+      expect(ok.$2['text'], contains('games stored: 1'));
+    });
+
     test('serves real HTTP on loopback', () async {
       final s = HubServer(t.api, t.pairing, port: 0 + 18765);
       await s.start();
