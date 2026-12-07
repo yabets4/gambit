@@ -14,6 +14,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart' show sha1;
 import 'package:dartchess/dartchess.dart';
 
+import 'analysis.dart' show standardMove;
 import 'offline.dart' show Fsrs, FsrsCard;
 import 'review.dart' show epdOf;
 import 'store.dart';
@@ -202,7 +203,7 @@ class OpeningsService {
             final move = pos.parseSan(child.data.san);
             if (move == null) throw FormatException('PGN error in game $games: illegal move ${child.data.san}');
             final norm = move as NormalMove;
-            final std = _standard(pos, norm);
+            final std = standardMove(pos, norm);
             final nid = _addNode(repId, parentId, pos, std, chapterId, child.data.comments?.join(' '), source, ply + 1);
             touched.add(nid);
             walk(child, pos.play(move), nid, ply + 1);
@@ -216,16 +217,6 @@ class OpeningsService {
     return {'games': games, 'nodes': touched.length, 'touched': touched};
   }
 
-  /// dartchess writes castling as king-takes-rook; the tree stores e1g1 like python-chess.
-  static NormalMove _standard(Position pos, NormalMove m) {
-    final piece = pos.board.pieceAt(m.from);
-    if (piece?.role == Role.king && pos.board.pieceAt(m.to)?.color == piece?.color && m.from.file != m.to.file) {
-      final to = Square.fromCoords(m.to.file > m.from.file ? File.g : File.c, m.from.rank);
-      return NormalMove(from: m.from, to: to);
-    }
-    return m;
-  }
-
   /// Add a line given as SAN moves from the start (used by the board editor).
   Map<String, dynamic> addLine(int repId, List<String> sans, {String? comment}) {
     Position pos = Chess.initial;
@@ -236,7 +227,7 @@ class OpeningsService {
       for (var i = 0; i < sans.length; i++) {
         final move = pos.parseSan(sans[i]);
         if (move == null) throw FormatException('illegal move ${sans[i]} at ply ${i + 1}');
-        final std = _standard(pos, move as NormalMove);
+        final std = standardMove(pos, move as NormalMove);
         final row = db.one('SELECT id, chapter_id FROM rep_nodes WHERE rep_id = ? AND parent_id = ? AND uci = ?',
             [repId, parent, std.uci]);
         if (row != null) {
@@ -684,7 +675,7 @@ class OpeningsService {
         }
         final move = pos.parseSan(san);
         if (move == null) break;
-        final uci = _standard(pos, move as NormalMove).uci;
+        final uci = standardMove(pos, move as NormalMove).uci;
         if (options.containsKey(uci)) {
           pos = pos.play(move);
           sans.add(san);
