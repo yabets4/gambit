@@ -107,6 +107,7 @@ class HubClient {
           path.startsWith('/api/puzzles') ||
           path.startsWith('/api/gambit') ||
           path.startsWith('/api/pair') ||
+          path == '/api/export' ||
           path.startsWith('/api/devices'));
 
   static String _key(String path, [Map<String, String>? q]) {
@@ -349,6 +350,13 @@ class HubClient {
       ];
 
   /// Revoke a paired device's token; it must pair again.
+  /// Everything on this device, to hand over to a PC when pairing (see `merge.dart`).
+  Future<Map<String, dynamic>> exportBundle() async => (await _get('/api/export')) as Map<String, dynamic>;
+
+  /// Import a phone's [bundle] into this hub. Returns what changed per kind.
+  Future<Map<String, int>> mergeBundle(Map<String, dynamic> bundle) async =>
+      ((await _post('/api/merge', bundle)) as Map<String, dynamic>).map((k, v) => MapEntry(k, (v as num).toInt()));
+
   Future<void> revokeDevice(String id) => _delete('/api/devices/${Uri.encodeComponent(id)}');
 
   Future<HubStatus> status() async => HubStatus.fromJson(await _get('/api/status') as Map<String, dynamic>);

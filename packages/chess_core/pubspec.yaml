@@ -11,6 +11,7 @@ dependencies:
   crypto: ^3.0.8
   dartchess: ^0.15.0
   http: ^1.6.0
+  shelf: ^1.4.3
   sqlite3: ^3.9.3
 
 dev_dependencies:

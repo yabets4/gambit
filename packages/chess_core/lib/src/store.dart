@@ -178,6 +178,14 @@ CREATE TABLE IF NOT EXISTS eval_cache (
     created_at INTEGER,
     PRIMARY KEY (fen, multipv)
 );
+
+CREATE TABLE IF NOT EXISTS devices (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    hash TEXT NOT NULL UNIQUE,
+    created INTEGER,
+    last_seen INTEGER
+);
 ''';
 
 /// Device settings with their defaults. Keys match the hub's settings, plus new ones.
@@ -186,6 +194,8 @@ const Map<String, Object?> defaultSettings = {
   'lichess_username': '',
   'review_nodes': 300000,
   'review_multipv': 3,
+  'live_nodes': 1000000,
+  'stockfish_path': '',
   'engine_threads': 2,
   'engine_hash_mb': 64,
   'coach_backend': 'none',
@@ -242,7 +252,9 @@ class GambitDb {
     return db.updatedRows;
   }
 
+  /// Run [body] in one transaction. Inside another transaction it simply joins it.
   T transaction<T>(T Function() body) {
+    if (!db.autocommit) return body();
     db.execute('BEGIN');
     try {
       final out = body();
