@@ -12,24 +12,30 @@ class MobileEngine implements UciEngine {
   Future<void> _tail = Future.value();
   int _multiPv = 0;
 
-  static Future<MobileEngine> start({int threads = 2, int hashMb = 32}) async {
-    final e = MobileEngine._(await _create(threads, hashMb));
+  /// With [nnuePath] (the full net, downloaded with the user's consent) the engine is stronger;
+  /// without it, the small net built into the app.
+  static Future<MobileEngine> start({int threads = 2, int hashMb = 32, String? nnuePath}) async {
+    final e = MobileEngine._(await _create(threads, hashMb, nnuePath));
     e._threads = threads;
     e._hash = hashMb;
+    e._net = nnuePath;
     return e;
   }
 
   int _threads = 2, _hash = 32;
+  String? _net;
 
-  static Future<Stockfish> _create(int threads, int hashMb) async {
-    final sf = await Stockfish.create(flavor: StockfishFlavor.light);
+  static Future<Stockfish> _create(int threads, int hashMb, String? nnuePath) async {
+    final sf = nnuePath != null
+        ? await Stockfish.create(flavor: StockfishFlavor.latestNoNNUE, nnuePath: nnuePath)
+        : await Stockfish.create(flavor: StockfishFlavor.light);
     sf.stdin = 'setoption name Threads value $threads';
     sf.stdin = 'setoption name Hash value $hashMb';
     return sf;
   }
 
   @override
-  String get name => 'Stockfish (phone)';
+  String get name => _net != null ? 'Stockfish 19 (full net)' : 'Stockfish 19 (light)';
 
   @override
   Future<List<PvLine>> analyse(String fen, {required int nodes, int multiPv = 3}) {
@@ -39,7 +45,7 @@ class MobileEngine implements UciEngine {
       for (var attempt = 0; attempt < 2; attempt++) {
         try {
           if (_sf.state.value == StockfishState.error || _sf.state.value == StockfishState.disposed) {
-            _sf = await _create(_threads, _hash); // the engine died: start a fresh one
+            _sf = await _create(_threads, _hash, _net); // the engine died: start a fresh one
             _multiPv = 0;
           }
           if (_multiPv != multiPv) {

@@ -124,3 +124,55 @@ Future<File> _unpack(File archiveFile, String name, Directory dir) async {
   if (!Platform.isWindows) await Process.run('chmod', ['+x', out.path]);
   return out;
 }
+
+// ---------------- the full network for the phone engine ----------------
+
+/// The full-size net matching the phone's Stockfish (multistockfish 0.7: SF 19). Nets are named
+/// after the start of their SHA-256, so the name itself is the fingerprint we check.
+const fullNetName = 'nn-1a298aa575a0.nnue';
+final fullNetUrl = Uri.parse('https://tests.stockfishchess.org/api/nn/$fullNetName');
+
+/// Where the full net is kept inside [dir].
+String fullNetPathIn(Directory dir) => '${dir.path}${Platform.pathSeparator}$fullNetName';
+
+/// Size of the full net in bytes (a HEAD request), or null if it cannot be found out.
+Future<int?> fullNetSize({http.Client? client}) async {
+  final c = client ?? http.Client();
+  try {
+    final r = await c.head(fullNetUrl, headers: {'User-Agent': defaultUserAgent}).timeout(const Duration(seconds: 10));
+    return r.statusCode == 200 ? r.contentLength : null;
+  } catch (_) {
+    return null;
+  } finally {
+    if (client == null) c.close();
+  }
+}
+
+/// Download and verify the full net into [dir]. Returns the file.
+Future<File> downloadFullNet(Directory dir, {required bool consented, http.Client? client, void Function(int received, int total)? progress}) async {
+  if (!consented) throw ConsentRequired();
+  final c = client ?? http.Client();
+  await dir.create(recursive: true);
+  final out = File(fullNetPathIn(dir));
+  final tmp = File('${out.path}.part');
+  try {
+    final res = await c.send(http.Request('GET', fullNetUrl)..headers['User-Agent'] = defaultUserAgent);
+    if (res.statusCode != 200) throw HttpException('HTTP ${res.statusCode}', uri: fullNetUrl);
+    final total = res.contentLength ?? 0;
+    final sink = tmp.openWrite();
+    var got = 0;
+    await for (final chunk in res.stream) {
+      sink.add(chunk);
+      got += chunk.length;
+      progress?.call(got, total);
+    }
+    await sink.close();
+    final actual = (await sha256.bind(tmp.openRead()).first).toString();
+    final expected = fullNetName.substring(3, 15);
+    if (!actual.startsWith(expected)) throw HashMismatch('$expected…', actual);
+    return await tmp.rename(out.path);
+  } finally {
+    if (await tmp.exists()) await tmp.delete();
+    if (client == null) c.close();
+  }
+}

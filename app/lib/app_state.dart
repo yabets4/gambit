@@ -137,6 +137,41 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// paired with.
   bool get agentsAvailable => !isPhone || paired;
 
+  // ---------------- first run and sample games ----------------
+
+  /// False until the first-run wizard finished (or the device already had games or a PC).
+  bool get onboarded =>
+      _prefs.getBool('onboarded') ??
+      (paired || (local?.db.countGames() ?? 1) > 0 || '${local?.db.settings()['chesscom_username'] ?? ''}${local?.db.settings()['lichess_username'] ?? ''}'.isNotEmpty);
+
+  Future<void> finishOnboarding() async {
+    await _prefs.setBool('onboarded', true);
+    notifyListeners();
+  }
+
+  /// True while the app shows sample games instead of the user's own.
+  bool get demo => _demo;
+  bool _demo = false;
+
+  Future<void> startDemo() async {
+    final mine = local;
+    if (mine == null) return;
+    _client = await mine.demoClient();
+    _demo = true;
+    _listen();
+    notifyListeners();
+  }
+
+  /// Back to the user's own data (and to the wizard if it was never finished).
+  void stopDemo() {
+    if (!_demo) return;
+    _demo = false;
+    local?.closeDemo();
+    _client = _makeClient(local, _hubUrl, _token, _store);
+    _listen();
+    notifyListeners();
+  }
+
   /// Restart the engine after its settings changed (or Stockfish was downloaded).
   Future<void> reloadEngine() async {
     await local?.startEngine();

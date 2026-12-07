@@ -30,6 +30,18 @@ class FakeEngine implements UciEngine {
 }
 
 void main() {
+  test('the full phone net needs consent and must match its fingerprint', () async {
+    final dir = Directory.systemTemp.createTempSync('gambit_net');
+    try {
+      expect(() => downloadFullNet(dir, consented: false), throwsA(isA<ConsentRequired>()));
+      final fake = MockClient.streaming((req, _) async => http.StreamedResponse(Stream.value(utf8.encode('not a net')), 200));
+      await expectLater(downloadFullNet(dir, consented: true, client: fake), throwsA(isA<HashMismatch>()));
+      expect(File(fullNetPathIn(dir)).existsSync(), isFalse, reason: 'a bad download is not kept');
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  });
+
   test('info line parser', () {
     final l = parseInfoLine('info depth 20 seldepth 28 multipv 2 score cp -31 nodes 1200 nps 9 pv e7e5 g1f3')!;
     expect((l.depth, l.multiPv, l.cp, l.mate), (20, 2, -31, null));

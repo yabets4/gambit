@@ -33,7 +33,7 @@ class LocalBackend {
 
   static bool get isPhone => Platform.isAndroid || Platform.isIOS;
 
-  /// The folder Stockfish is downloaded into (desktop).
+  /// The folder Stockfish (desktop) or the full net (phone) is downloaded into.
   Directory get engineDir => Directory('${dir.path}${Platform.pathSeparator}engines');
 
   /// A client the pages use; calls go straight to [api].
@@ -90,7 +90,8 @@ class LocalBackend {
     final hash = (s['engine_hash_mb'] as num?)?.toInt() ?? 64;
     try {
       if (isPhone) {
-        engine.local = await MobileEngine.start(threads: threads, hashMb: hash);
+        final net = File(fullNetPathIn(engineDir));
+        engine.local = await MobileEngine.start(threads: threads, hashMb: hash, nnuePath: net.existsSync() ? net.path : null);
       } else {
         final path = stockfishPath;
         if (path != null) engine.local = UciProcess(path, threads: threads, hashMb: hash);
@@ -108,7 +109,7 @@ class LocalBackend {
     return File(downloaded).existsSync() ? downloaded : null;
   }
 
-  Future<void> _seedCourses() async {
+  Future<void> _seedCourses([GambitDb? into]) async {
     try {
       const base = 'packages/chess_core/assets/courses';
       final manifest = await rootBundle.loadString('$base/courses.json');
@@ -116,7 +117,7 @@ class LocalBackend {
       for (final c in (jsonDecode(manifest) as List).cast<Map<String, dynamic>>()) {
         texts[c['file'] as String] = await rootBundle.loadString('$base/${c['file']}');
       }
-      OpeningsService(db).seedCourses(coursesFromManifest(manifest, (f) => texts[f]!));
+      OpeningsService(into ?? db).seedCourses(coursesFromManifest(manifest, (f) => texts[f]!));
     } catch (e) {
       debugPrint('courses not loaded: $e');
     }
@@ -136,6 +137,27 @@ class LocalBackend {
 
   int get bookSize => _book.length;
 
+  // ---------------- sample games ----------------
+
+  GambitDb? _demoDb;
+
+  /// A client over sample games (three classics, reviewed in advance) in memory. Nothing is
+  /// saved; it works offline. Live analysis uses this device's engine when it has one.
+  Future<HubClient> demoClient() async {
+    _demoDb?.close();
+    final db = _demoDb = GambitDb.memory();
+    importBundle(db, jsonDecode(await rootBundle.loadString('packages/chess_core/assets/demo/demo.json')) as Map<String, dynamic>);
+    final demoEngine = EngineService(db, local: engine.local, useCloud: false);
+    final api = GambitApi(db, engine: demoEngine, jobs: JobQueue(db, engine: demoEngine, book: () => _book), bookSize: _book.length);
+    await _seedCourses(db); // the built-in courses too, so Openings has something to train
+    return HubClient(baseUrl: 'http://demo', client: InProcessClient(api));
+  }
+
+  void closeDemo() {
+    _demoDb?.close();
+    _demoDb = null;
+  }
+
   // ---------------- server (desktop) ----------------
 
   /// Serve the API on port 8765: loopback only, or the whole network when [lan] (phones allowed).
@@ -151,6 +173,7 @@ class LocalBackend {
   }
 
   Future<void> close() async {
+    closeDemo();
     await _server?.stop();
     await jobs.dispose();
     await engine.dispose();

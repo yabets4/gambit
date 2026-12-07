@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:chess_core/chess_core.dart' show PairedDevice, coachProviders;
+import 'package:chess_core/chess_core.dart' show PairedDevice, coachProviders, downloadFullNet, downloadStockfish, fullNetSize, stockfishAssetForHost;
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -261,6 +261,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ]),
                 _group('Coach', _coachRows(app, phone)),
                 _group('Engine', [
+                  if (!app.paired) _row(phone, label: 'Stockfish', hint: _engineHint(app), control: _engineControl(app, phone)),
                   _row(phone,
                       label: 'Stockfish nodes', hint: 'Per position in a review. Higher is stronger and slower.',
                       control: _field(_nodes, '1000000', number: true)),
@@ -488,6 +489,134 @@ class _SettingsPageState extends State<SettingsPage> {
       for (var i = 0; i < tiles.length; i += 3)
         Row(spacing: 10, children: [for (final t in tiles.sublist(i, i + 3)) Expanded(child: t)]),
     ]);
+  }
+
+  // ---------------- engine ----------------
+
+  double? _dlProgress;
+  bool _downloading = false;
+
+  String _engineHint(AppState app) {
+    final local = app.local;
+    if (local == null) return '';
+    if (AppState.isPhone) {
+      return local.engine.engineName.contains('full')
+          ? 'Built into the app, with the full network. Reviews start from the Lichess cloud when it knows the position.'
+          : 'Built into the app with a small network. The full network makes it stronger (a large download).';
+    }
+    if (local.engine.hasLocal) return 'Ready: ${local.stockfishPath}. Opening positions come from the Lichess cloud when it has them.';
+    return 'Not installed. Without it only positions the Lichess cloud knows can be reviewed (mostly openings).';
+  }
+
+  Widget _engineControl(AppState app, bool phone) {
+    final local = app.local;
+    final fullNetMissing = AppState.isPhone && local != null && !local.engine.engineName.contains('full');
+    if (local == null || (local.engine.hasLocal && !fullNetMissing)) {
+      return Align(
+        alignment: phone ? Alignment.centerLeft : Alignment.centerRight,
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(Icons.check_circle_rounded, size: 16, color: local?.engine.hasLocal == true ? Palette.win : Palette.muted),
+          const SizedBox(width: 6),
+          Text(local?.engine.engineName ?? '—', style: const TextStyle(fontWeight: FontWeight.w600)),
+        ]),
+      );
+    }
+    if (_downloading) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        LinearProgressIndicator(value: _dlProgress, minHeight: 4, borderRadius: BorderRadius.circular(2)),
+        const SizedBox(height: 6),
+        Text(_dlProgress == null ? 'Starting…' : 'Downloading… ${(_dlProgress! * 100).round()}%',
+            style: const TextStyle(color: Palette.muted, fontSize: 12.5)),
+      ]);
+    }
+    return Align(
+      alignment: phone ? Alignment.centerLeft : Alignment.centerRight,
+      child: Pressable(
+        child: FilledButton.icon(
+          onPressed: fullNetMissing
+              ? () => _downloadNet(app)
+              : (stockfishAssetForHost() == null ? null : () => _downloadStockfish(app)),
+          icon: const Icon(Icons.download_rounded, size: 18),
+          label: Text(fullNetMissing ? 'Get the full network' : 'Get Stockfish'),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _downloadNet(AppState app) async {
+    final local = app.local;
+    if (local == null) return;
+    final size = await fullNetSize();
+    if (!mounted) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Download the full network?'),
+        content: Text('Stockfish gets stronger with its full network: '
+            '${size != null ? 'about ${(size / (1024 * 1024)).toStringAsFixed(0)} MB' : 'a large file'} from tests.stockfishchess.org. '
+            'Use Wi-Fi.\n\n'
+            "The file is checked against its fingerprint and kept in Gambit's own storage."),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Not now')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Download')),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() {
+      _downloading = true;
+      _dlProgress = null;
+    });
+    try {
+      await downloadFullNet(local.engineDir, consented: true, progress: (got, total) {
+        if (mounted && total > 0) setState(() => _dlProgress = got / total);
+      });
+      await app.reloadEngine();
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('The full network is ready.')));
+    } catch (e) {
+      if (mounted) setState(() => _error = friendlyError(e, doing: 'download the network'));
+    } finally {
+      if (mounted) setState(() => _downloading = false);
+    }
+  }
+
+  Future<void> _downloadStockfish(AppState app) async {
+    final asset = stockfishAssetForHost();
+    final local = app.local;
+    if (asset == null || local == null) return;
+    final mb = (asset.sizeBytes / (1024 * 1024)).toStringAsFixed(0);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Download Stockfish?'),
+        content: Text('Gambit will download the official Stockfish ${asset.version.replaceAll('sf_', '')} '
+            '(${asset.fileName}, about $mb MB) from github.com/official-stockfish.\n\n'
+            "It is checked against the official release fingerprint before it runs, and saved in Gambit's own folder. "
+            'Stockfish is free software (GPL-3.0).'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Not now')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Download')),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() {
+      _downloading = true;
+      _dlProgress = null;
+    });
+    try {
+      await downloadStockfish(asset, local.engineDir, consented: true, progress: (got, total) {
+        if (mounted && total > 0) setState(() => _dlProgress = got / total);
+      });
+      await app.reloadEngine();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Stockfish is ready. Reviews now run on this PC.')));
+      }
+    } catch (e) {
+      if (mounted) setState(() => _error = friendlyError(e, doing: 'download Stockfish'));
+    } finally {
+      if (mounted) setState(() => _downloading = false);
+    }
   }
 
   Widget _saveBar(bool show) {

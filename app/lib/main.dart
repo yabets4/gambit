@@ -10,6 +10,7 @@ import 'ui/desktop_chrome.dart' show ownTitleBar;
 import 'ui/home_shell.dart';
 import 'ui/hub_gate.dart';
 import 'ui/theme.dart';
+import 'ui/welcome_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -63,8 +64,19 @@ class ChessTrainerApp extends StatelessWidget {
       title: 'Gambit',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
-      home: ownTitleBar ? const HubGate(child: HomeShell()) : const HomeShell(),
+      home: ownTitleBar ? const HubGate(child: _Home()) : const _Home(),
       ),
     );
+  }
+}
+
+/// The first-run wizard until it is done (or while sample games are open: the app itself).
+class _Home extends StatelessWidget {
+  const _Home();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return s.onboarded || s.demo ? const HomeShell() : const WelcomePage();
   }
 }

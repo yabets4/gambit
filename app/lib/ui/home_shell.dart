@@ -12,6 +12,7 @@ import 'journal_page.dart';
 import 'openings_page.dart';
 import 'puzzles_page.dart';
 import 'settings_page.dart';
+import 'welcome_page.dart' show DemoStrip;
 import 'theme.dart';
 
 /// Two shells around the same pages.
@@ -250,7 +251,7 @@ class _HomeShellState extends State<HomeShell> {
                   onJournal: _openJournal,
                 ),
                 Expanded(
-                  child: _Canvas(child: Column(children: [const _SyncStrip(), Expanded(child: body)])),
+                  child: _Canvas(child: Column(children: [const DemoStrip(), const _SyncStrip(), Expanded(child: body)])),
                 ),
                 _Dock(open: _dockOpen, child: GambitChat(onClose: _toggleDock)),
               ]),
@@ -276,7 +277,7 @@ class _HomeShellState extends State<HomeShell> {
       body: SafeArea(
         top: false,
         bottom: false,
-        child: Column(children: [const _SyncStrip(), Expanded(child: body)]),
+        child: Column(children: [const DemoStrip(), const _SyncStrip(), Expanded(child: body)]),
       ),
       bottomNavigationBar: _PhoneTabBar(
         dests: dests,

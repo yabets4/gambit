@@ -204,6 +204,20 @@ void main() {
     });
   });
 
+  test('the sample games load with their reviews and puzzles', () async {
+    final db = GambitDb.memory();
+    final counts = importBundle(db, jsonDecode(File('assets/demo/demo.json').readAsStringSync()) as Map<String, dynamic>);
+    expect(counts['games'], 3);
+    expect(counts['analyses'], 3);
+    final engine = EngineService(db, useCloud: false);
+    final hub = HubClient(baseUrl: 'http://demo', client: InProcessClient(GambitApi(db, engine: engine, jobs: JobQueue(db, engine: engine))));
+    final games = await hub.games();
+    expect(games.games.map((g) => g.id).toList(), ['demo:opera', 'demo:evergreen', 'demo:immortal']);
+    expect((await hub.game('demo:opera')).analysis, isNotNull);
+    expect((await hub.explain('demo:opera', 33, useLlm: false)).template, contains('Rd8'));
+    db.close();
+  });
+
   group('merge on pairing', () {
     test('phone data moves into the PC once', () async {
       final phone = _setup(), pc = _setup();

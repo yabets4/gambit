@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:chess_core/chess_core.dart';
 import 'package:chess_trainer/app_state.dart';
 import 'package:chess_trainer/ui/connect_page.dart';
+import 'package:chess_trainer/ui/welcome_page.dart';
 import 'package:chess_trainer/ui/home_shell.dart';
 import 'package:chess_trainer/ui/insights_page.dart';
 import 'package:chess_trainer/ui/openings_page.dart';
@@ -154,6 +155,8 @@ void main() {
   });
   testWidgets('review phone', (t) => _shot(t, const ReviewPage(gameId: 'x'), 'review_phone', const Size(400, 860)));
   testWidgets('connect phone', (t) => _shot(t, const ConnectPage(), 'connect_phone', const Size(400, 860)));
+  testWidgets('welcome phone', (t) => _shot(t, const WelcomePage(), 'welcome_phone', const Size(400, 860)));
+  testDesktop('welcome desktop', (t) => _shot(t, const WelcomePage(), 'welcome_desktop', const Size(1360, 860)));
   testDesktop('openings desktop', (t) => _shot(t, const Scaffold(body: OpeningsPage()), 'openings_desktop', const Size(1360, 860)));
   testWidgets('openings phone', (t) => _shot(t, const Scaffold(body: OpeningsPage()), 'openings_phone', const Size(400, 860)));
   testDesktop('repertoire lessons', (t) => _shot(t, const RepertoirePage(repId: 1), 'repertoire_lessons', const Size(1360, 860)));
