@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import 'board_label.dart';
 import 'theme.dart';
 
 enum _Phase { watch, play, done }
@@ -394,7 +395,7 @@ class _TrainerPageState extends State<TrainerPage> {
         borderRadius: BorderRadius.circular(6),
         boxShadow: _flashWrong ? [BoxShadow(color: Palette.loss.withValues(alpha: 0.7), blurRadius: 18)] : const [],
       ),
-      child: Chessboard(
+      child: BoardLabel(controller: _board!, child: Chessboard(
         size: size,
         controller: _board!,
         orientation: _userSide,
@@ -402,7 +403,7 @@ class _TrainerPageState extends State<TrainerPage> {
         shapes: shapes,
         annotations: annotations,
         settings: boardSettings,
-      ),
+      )),
     );
   }
 
@@ -587,6 +588,7 @@ class _TrainerPageState extends State<TrainerPage> {
         final atEnd = _idx >= item.moves.length;
         return Row(children: [
           IconButton.filledTonal(
+                tooltip: 'Previous move',
             onPressed: _idx > 0 ? () => _watchStep(-1) : null,
             icon: const Icon(Icons.chevron_left_rounded),
           ),

@@ -4,10 +4,12 @@ import 'package:chess_core/chess_core.dart';
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import 'explorer_panel.dart';
 import 'openings_page.dart' show JobProgressDialog, ProgressBar;
+import 'board_label.dart';
 import 'theme.dart';
 import 'trainer_page.dart';
 
@@ -584,22 +586,36 @@ class _TreeTabState extends State<_TreeTab> {
     ]);
 
     final controls = Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-      IconButton(onPressed: _sans.isEmpty ? null : () => goTo(const []), icon: const Icon(Icons.first_page_rounded)),
-      IconButton(onPressed: _sans.isEmpty ? null : _back, icon: const Icon(Icons.chevron_left_rounded)),
+      IconButton(tooltip: 'Start', onPressed: _sans.isEmpty ? null : () => goTo(const []), icon: const Icon(Icons.first_page_rounded)),
+      IconButton(tooltip: 'Back', onPressed: _sans.isEmpty ? null : _back, icon: const Icon(Icons.chevron_left_rounded)),
       IconButton(
+        tooltip: 'Forward',
         onPressed: children.length == 1 ? () => _play(children.first.san) : null,
         icon: const Icon(Icons.chevron_right_rounded),
       ),
     ]);
 
-    return LayoutBuilder(builder: (context, c) {
+    // Arrow keys step through the tree like the buttons; Home goes back to the start.
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
+          if (_sans.isNotEmpty) _back();
+        },
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () {
+          if (children.length == 1) _play(children.first.san);
+        },
+        const SingleActivator(LogicalKeyboardKey.home): () {
+          if (_sans.isNotEmpty) goTo(const []);
+        },
+      },
+      child: Focus(autofocus: true, child: LayoutBuilder(builder: (context, c) {
       if (c.maxWidth >= 900) {
         final size = math.min(c.maxHeight - 100, c.maxWidth - 420 - 72);
         return Padding(
           padding: const EdgeInsets.all(20),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Column(children: [
-              Chessboard(size: size, controller: _board!, orientation: _side, onMove: _onMove, settings: boardSettings),
+              BoardLabel(controller: _board!, child: Chessboard(size: size, controller: _board!, orientation: _side, onMove: _onMove, settings: boardSettings)),
               controls,
             ]),
             const SizedBox(width: 24),
@@ -608,11 +624,12 @@ class _TreeTabState extends State<_TreeTab> {
         );
       }
       return ListView(padding: const EdgeInsets.all(12), children: [
-        Chessboard(size: c.maxWidth - 24, controller: _board!, orientation: _side, onMove: _onMove, settings: boardSettings),
+        BoardLabel(controller: _board!, child: Chessboard(size: c.maxWidth - 24, controller: _board!, orientation: _side, onMove: _onMove, settings: boardSettings)),
         controls,
         Panel(child: info),
       ]);
-    });
+    })),
+    );
   }
 
   String _cardText(RepCard card) {

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import 'openings_page.dart' show JobProgressDialog;
+import 'board_label.dart';
 import 'theme.dart';
 
 /// Coach's read of your reviewed games: summary, strengths, weaknesses, a training plan and
@@ -463,7 +464,7 @@ class _InsightsPageState extends State<InsightsPage> {
     try {
       side = Setup.parseFen(p.fen).turn;
     } catch (_) {}
-    final boardW = StaticChessboard(
+    final boardW = BoardLabel(fen: p.fen, child: StaticChessboard(
       size: board,
       orientation: side,
       fen: p.fen,
@@ -472,7 +473,7 @@ class _InsightsPageState extends State<InsightsPage> {
         pieceAssets: boardSettings.pieceAssets,
         borderRadius: const BorderRadius.all(Radius.circular(6)),
       ),
-    );
+    ));
     final toMove = Row(mainAxisSize: MainAxisSize.min, children: [
       Container(
         width: 10,

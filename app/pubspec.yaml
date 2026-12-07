@@ -1,7 +1,7 @@
 name: chess_trainer
 description: "Personal chess trainer: game review, openings, puzzles, progress."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.13.5
@@ -22,6 +22,9 @@ dependencies:
   url_launcher: ^6.3.3
   multistockfish: ^0.7.1
   flutter_secure_storage: ^11.2.0
+  flutter_localizations:
+    sdk: flutter
+  intl: any
 
 dev_dependencies:
   flutter_test:
@@ -29,6 +32,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  generate: true
   uses-material-design: true
   assets:
     - assets/icon/app_icon.png

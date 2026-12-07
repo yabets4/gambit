@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import 'review_page.dart';
+import 'board_label.dart';
 import 'theme.dart';
 
 /// One Gambit conversation, shared by the desktop dock, the phone tab and the command palette.
@@ -768,7 +769,7 @@ class _BoardCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 18, offset: Offset(0, 8))],
             ),
-            child: StaticChessboard(
+            child: BoardLabel(fen: board.fen, child: StaticChessboard(
               size: size,
               orientation: setup.turn,
               fen: board.fen,
@@ -778,7 +779,7 @@ class _BoardCard extends StatelessWidget {
                 pieceAssets: settings.pieceAssets,
                 borderRadius: const BorderRadius.all(Radius.circular(8)),
               ),
-            ),
+            )),
           ),
           const SizedBox(height: 6),
           Row(children: [

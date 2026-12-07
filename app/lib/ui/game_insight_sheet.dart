@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import 'review_page.dart';
+import 'board_label.dart';
 import 'theme.dart';
 
 /// AI insight on one game. The hub runs the Stockfish review first only if the game has none,
@@ -169,7 +170,7 @@ class _InsightBodyState extends State<_InsightBody> {
       final boardSize = narrow ? c.maxWidth - 24 : 220.0;
       final board = fen == null
           ? const SizedBox.shrink()
-          : StaticChessboard(
+          : BoardLabel(fen: fen, child: StaticChessboard(
               size: boardSize,
               orientation: side,
               fen: fen,
@@ -179,7 +180,7 @@ class _InsightBodyState extends State<_InsightBody> {
                 pieceAssets: boardSettings.pieceAssets,
                 borderRadius: const BorderRadius.all(Radius.circular(4)),
               ),
-            );
+            ));
       return Pressable(
         scale: 0.99,
         onTap: ply == null

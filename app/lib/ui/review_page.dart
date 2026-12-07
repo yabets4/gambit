@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import 'eval_graph.dart';
+import 'board_label.dart';
 import 'theme.dart';
 
 /// Game Review for one game: board on the left, coach panel on the right.
@@ -309,7 +310,7 @@ class _ReviewPageState extends State<ReviewPage> {
         actions: [
           if (_detail?.summary.url != null)
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsets.only(left: 10, right: 12),
               child: Center(
                 child: Text(_detail!.summary.siteLabel, style: const TextStyle(color: Palette.muted)),
               ),
@@ -389,7 +390,9 @@ class _ReviewPageState extends State<ReviewPage> {
 
   /// Phone move list: one horizontal row that keeps the current move centred.
   Widget _moveStrip(GameAnalysis a) {
-    return SizedBox(
+    // fixed-width cells (the strip scrolls to the current move by index): text grows only so far here;
+    // the board label and the move list read every move out at any size
+    return MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: SizedBox(
       height: 46,
       child: ListView.builder(
         controller: _listController,
@@ -434,7 +437,7 @@ class _ReviewPageState extends State<ReviewPage> {
           );
         },
       ),
-    );
+    ));
   }
 
   // ---------------- not reviewed yet ----------------
@@ -539,7 +542,13 @@ class _ReviewPageState extends State<ReviewPage> {
             child: EvalBar(whiteChance: whiteChance, flipped: !whiteBottom, height: size, label: bar?.label ?? '…'),
           ),
           const SizedBox(width: 6),
-          Chessboard(
+          BoardLabel(
+              controller: _board!,
+              note: current == null
+                  ? null
+                  : 'Move ${(current.ply + 1) ~/ 2}: ${describeSan(current.san)}, ${current.cls.label}.'
+                      '${current.bestSan != null && current.cls.isError ? ' Best was ${describeSan(current.bestSan!)}.' : ''}',
+              child: Chessboard(
             size: size,
             controller: _board!,
             orientation: _orientation,
@@ -547,7 +556,7 @@ class _ReviewPageState extends State<ReviewPage> {
             annotations: annotations,
             settings: boardSettings,
             onMove: _onBoardMove,
-          ),
+          )),
         ]),
         const SizedBox(height: 8),
         SizedBox(height: 44, child: bottom),

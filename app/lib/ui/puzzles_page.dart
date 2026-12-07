@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../app_state.dart';
 import 'puzzle_history_page.dart';
 import 'review_page.dart';
+import 'board_label.dart';
 import 'theme.dart';
 
 /// Puzzles built from your own blunders, mistakes and misses, spaced with FSRS on the hub.
@@ -478,7 +479,7 @@ class _PuzzlesPageState extends State<PuzzlesPage> {
         borderRadius: BorderRadius.circular(6),
         boxShadow: _flashWrong || _scanMiss ? [BoxShadow(color: Palette.loss.withValues(alpha: 0.7), blurRadius: 18)] : const [],
       ),
-      child: Chessboard(
+      child: BoardLabel(controller: _board!, child: Chessboard(
         size: size,
         controller: _board!,
         orientation: _side,
@@ -486,7 +487,7 @@ class _PuzzlesPageState extends State<PuzzlesPage> {
         shapes: shapes,
         annotations: annotations,
         settings: boardSettings,
-      ),
+      )),
     );
   }
 

@@ -4,6 +4,7 @@
 library;
 
 export 'src/analysis.dart';
+export 'src/describe.dart';
 export 'src/explorer_service.dart';
 export 'src/gambit.dart';
 export 'src/importers.dart';

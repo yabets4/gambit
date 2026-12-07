@@ -76,7 +76,7 @@ HubClient _client() => HubClient(
     );
 
 Future<void> _shot(WidgetTester tester, Widget home, String name, Size size,
-    {Future<void> Function(WidgetTester)? after}) async {
+    {Future<void> Function(WidgetTester)? after, double textScale = 1}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
@@ -84,7 +84,15 @@ Future<void> _shot(WidgetTester tester, Widget home, String name, Size size,
   final state = await AppState.withClient(_client());
   await tester.pumpWidget(AppScope(
     state: state,
-    child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildTheme(), home: home),
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      home: home,
+      builder: textScale == 1
+          ? null
+          : (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)), child: child!),
+    ),
   ));
   // Let HTTP futures and image decoding finish.
   for (var i = 0; i < 6; i++) {
@@ -156,6 +164,9 @@ void main() {
   testWidgets('review phone', (t) => _shot(t, const ReviewPage(gameId: 'x'), 'review_phone', const Size(400, 860)));
   testWidgets('connect phone', (t) => _shot(t, const ConnectPage(), 'connect_phone', const Size(400, 860)));
   testWidgets('welcome phone', (t) => _shot(t, const WelcomePage(), 'welcome_phone', const Size(400, 860)));
+  // 200% text: nothing may overflow or clip
+  testWidgets('welcome phone 200%', (t) => _shot(t, const WelcomePage(), 'welcome_phone_200', const Size(400, 860), textScale: 2));
+  testWidgets('review phone 200%', (t) => _shot(t, const ReviewPage(gameId: 'x'), 'review_phone_200', const Size(400, 860), textScale: 2));
   testDesktop('welcome desktop', (t) => _shot(t, const WelcomePage(), 'welcome_desktop', const Size(1360, 860)));
   testDesktop('openings desktop', (t) => _shot(t, const Scaffold(body: OpeningsPage()), 'openings_desktop', const Size(1360, 860)));
   testWidgets('openings phone', (t) => _shot(t, const Scaffold(body: OpeningsPage()), 'openings_phone', const Size(400, 860)));

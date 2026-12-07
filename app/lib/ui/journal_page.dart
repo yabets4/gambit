@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import 'review_page.dart';
+import 'board_label.dart';
 import 'theme.dart';
 
 /// Sacrifice journal and Brilliant archive: every sacrifice and Brilliant move you played, with
@@ -285,7 +286,7 @@ class _EntryCard extends StatelessWidget {
             .push(MaterialPageRoute(builder: (_) => ReviewPage(gameId: e.gameId, initialPly: e.ply))),
         child: Tooltip(
           message: 'Open in the review',
-          child: StaticChessboard(
+          child: BoardLabel(fen: e.fenBefore, child: StaticChessboard(
             size: boardSize,
             orientation: side,
             fen: e.fenBefore,
@@ -295,7 +296,7 @@ class _EntryCard extends StatelessWidget {
               pieceAssets: boardSettings.pieceAssets,
               borderRadius: const BorderRadius.all(Radius.circular(4)),
             ),
-          ),
+          )),
         ),
       );
       return Panel(

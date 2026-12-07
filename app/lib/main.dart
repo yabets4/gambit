@@ -6,6 +6,7 @@ import 'package:screen_retriever/screen_retriever.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'app_state.dart';
+import 'l10n/app_localizations.dart';
 import 'ui/desktop_chrome.dart' show ownTitleBar;
 import 'ui/home_shell.dart';
 import 'ui/hub_gate.dart';
@@ -64,6 +65,8 @@ class ChessTrainerApp extends StatelessWidget {
       title: 'Gambit',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: ownTitleBar ? const HubGate(child: _Home()) : const _Home(),
       ),
     );

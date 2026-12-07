@@ -250,7 +250,22 @@ class _SettingsPageState extends State<SettingsPage> {
                 _group(AppState.isPhone ? 'Connection' : 'Phone', [
                   if (AppState.isPhone) ..._phoneConnection(app, phone) else ..._pairRows(phone),
                 ]),
-                _group('Board & pieces', [BoardLookPicker(phone: phone)]),
+                _group('Board & pieces', [
+                  BoardLookPicker(phone: phone),
+                  _row(phone,
+                      label: 'Colour-blind grade colours',
+                      hint: 'Blues and greens for good moves, yellow to vermillion for errors.',
+                      control: Align(
+                        alignment: phone ? Alignment.centerLeft : Alignment.centerRight,
+                        child: Switch(
+                          value: BoardLook.instance.colorBlindGrades,
+                          onChanged: (v) async {
+                            await BoardLook.instance.setColorBlindGrades(v);
+                            if (mounted) setState(() {});
+                          },
+                        ),
+                      )),
+                ]),
                 _group('Accounts', [
                   _row(phone,
                       label: 'chess.com', hint: 'Games import from this account.',

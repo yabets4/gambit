@@ -1,0 +1,28 @@
+{
+  "@@locale": "en",
+  "appTitle": "Gambit",
+  "welcomeTitle": "Welcome to Gambit",
+  "welcomeBody": "Import your games. Stockfish reviews them, and your mistakes become puzzles and drills.",
+  "chesscomUsername": "chess.com username",
+  "lichessUsername": "Lichess username",
+  "fillOneOrBoth": "Fill in one or both.",
+  "importMyGames": "Import my games",
+  "trySampleGames": "Try with sample games",
+  "haveGambitOnPc": "I have Gambit on my PC",
+  "enterAUsername": "Enter a chess.com or Lichess username.",
+  "importingGames": "Importing your games…",
+  "reviewingLatest": "Stockfish is reviewing your latest game…",
+  "sampleGames": "Sample games",
+  "pcAppMessage": "Gambit has a PC app that enables powerful analysis.",
+  "getIt": "Get it",
+  "useMyGames": "Use my games",
+  "boardLabel": "Chess board. {position}",
+  "@boardLabel": {
+    "description": "Screen reader label for a board; position is the position in words.",
+    "placeholders": {"position": {"type": "String"}}
+  },
+  "moveLabel": "Move {number}: {move}",
+  "@moveLabel": {
+    "placeholders": {"number": {"type": "String"}, "move": {"type": "String"}}
+  }
+}

@@ -1,4 +1,4 @@
-import 'package:chess_core/chess_core.dart' show HubException;
+import 'package:chess_core/chess_core.dart' show HubException, MoveClass;
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
@@ -346,9 +346,20 @@ class BoardLook extends ValueNotifier<({String board, String pieces})> {
   static final instance = BoardLook._();
 
   static const _key = 'boardLook';
+  static const _cbKey = 'colorBlindGrades';
+
+  /// Grade colours from the colour-blind-safe palette (Settings; off by default).
+  bool get colorBlindGrades => MoveClass.colorBlind;
+
+  Future<void> setColorBlindGrades(bool on) async {
+    MoveClass.colorBlind = on;
+    await (await SharedPreferences.getInstance()).setBool(_cbKey, on);
+    notifyListeners();
+  }
 
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
+    MoveClass.colorBlind = prefs.getBool(_cbKey) ?? false;
     final saved = prefs.getStringList(_key);
     if (saved != null && saved.length == 2 && boardThemes.containsKey(saved[0]) && pieceSets.containsKey(saved[1])) {
       value = (board: saved[0], pieces: saved[1]);
