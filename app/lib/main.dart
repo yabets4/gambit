@@ -6,7 +6,6 @@ import 'package:screen_retriever/screen_retriever.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'app_state.dart';
-import 'ui/connect_page.dart';
 import 'ui/desktop_chrome.dart' show ownTitleBar;
 import 'ui/home_shell.dart';
 import 'ui/hub_gate.dart';
@@ -48,8 +47,7 @@ Future<void> main() async {
   }
   await BoardLook.instance.load();
   final state = await AppState.load();
-  // The phone syncs at once; the desktop starts its hub first (HubGate shows the progress).
-  if (!ownTitleBar) state.startSync();
+  state.startSync(); // a paired phone syncs with its PC; otherwise this does nothing
   runApp(AppScope(state: state, child: const ChessTrainerApp()));
 }
 
@@ -58,7 +56,6 @@ class ChessTrainerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final connected = AppScope.of(context).connected;
     // Rebuild everything when the board look changes in Settings, so every board follows.
     return ValueListenableBuilder(
       valueListenable: BoardLook.instance,
@@ -66,9 +63,7 @@ class ChessTrainerApp extends StatelessWidget {
       title: 'Gambit',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
-      home: ownTitleBar
-          ? const HubGate(child: HomeShell())
-          : (connected ? const HomeShell() : const ConnectPage()),
+      home: ownTitleBar ? const HubGate(child: HomeShell()) : const HomeShell(),
       ),
     );
   }

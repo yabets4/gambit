@@ -6,20 +6,26 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'file_store.dart';
+import 'local_backend.dart';
 
-/// App-wide settings and the hub client.
+/// App-wide settings and the client the pages talk to.
 ///
-/// The PC runs the hub; the desktop app talks to it on localhost. The phone app pairs with the
-/// hub once (address + 6-digit code), does no analysis, and keeps a copy of what it shows on disk:
-/// without a connection it still opens saved games and trains openings, and it sends what it did
-/// to the PC when the connection is back.
+/// Every device runs Gambit on its own ([LocalBackend]: database, engine, jobs). A phone can
+/// also pair with the PC app: its data moves to the PC, and from then on it shows the PC's
+/// games and analysis, keeps a copy on disk for offline use, and sends what it did when the PC is
+/// reachable again. Unpairing brings the PC's data back to the phone.
 class AppState extends ChangeNotifier with WidgetsBindingObserver {
-  AppState._(this._prefs, this._hubUrl, this._token, [this._store])
-      : _client = HubClient(baseUrl: _hubUrl, token: _token, offline: _store) {
+  AppState._(this._prefs, this._hubUrl, this._token, [this._store, this.local])
+    : _client = _makeClient(local, _hubUrl, _token, _store) {
     _listen();
   }
 
-  static const defaultDesktopHubUrl = 'http://127.0.0.1:8765';
+  static HubClient _makeClient(LocalBackend? local, String url, String token, OfflineStore? store) =>
+      local != null && url.isEmpty ? local.client() : HubClient(baseUrl: url, token: token, offline: store);
+
+  /// This device's own Gambit (null only in widget tests).
+  final LocalBackend? local;
+
   static const hubPort = 8765;
 
   static bool get isPhone =>
@@ -27,7 +33,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   static Future<AppState> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final url = prefs.getString('hubUrl') ?? (isPhone ? '' : defaultDesktopHubUrl);
+    // The desktop is always its own hub; a phone points at a PC only after pairing.
+    var url = isPhone ? prefs.getString('hubUrl') ?? '' : '';
+    if (!isPhone) await prefs.remove('hubUrl'); // an old build saved the Python hub's address
     OfflineStore? store;
     FileStore? files;
     if (isPhone) {
@@ -35,7 +43,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       store = OfflineStore(files);
       await store.load();
     }
-    return AppState._(prefs, url, prefs.getString('hubToken') ?? '', store).._files = files;
+    final local = await LocalBackend.open();
+    if (!isPhone) await local.startServer(lan: prefs.getBool('allowPhones') ?? false);
+    return AppState._(prefs, url, prefs.getString('hubToken') ?? '', store, local).._files = files;
   }
 
   /// For tests: a state backed by a given client. Pass the client's [OfflineStore] as [store] to
@@ -60,6 +70,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await _store?.clearCache();
     notifyListeners();
   }
+
   String _hubUrl;
   String _token;
   HubClient _client;
@@ -68,8 +79,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   // ---------------- offline sync (phone) ----------------
 
-  /// True where the app keeps an offline copy (the phone).
-  bool get offlineEnabled => _store != null;
+  /// True where the app keeps an offline copy of a PC's data (a paired phone).
+  bool get offlineEnabled => _store != null && paired;
   bool get isOffline => _client.isOffline;
 
   /// Changes made offline that the PC has not received yet.
@@ -84,7 +95,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Start background syncing: now, every 20 s, and whenever the app returns to the foreground.
   /// Does nothing on the desktop, which talks to the hub on the same PC.
   void startSync() {
-    if (_store == null || _timer != null) return;
+    if (_store == null || _timer != null || !paired) return;
     WidgetsBinding.instance.addObserver(this);
     _timer = Timer.periodic(const Duration(seconds: 20), (_) => syncNow());
     syncNow();
@@ -92,7 +103,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Check the hub, send queued changes, refresh saved data. Never throws.
   Future<void> syncNow({bool force = false}) async {
-    if (_store == null || !connected) return;
+    if (_store == null || !paired) return;
     try {
       await _client.syncNow(force: force);
     } catch (_) {}
@@ -108,6 +119,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _timer?.cancel();
     _sub?.cancel();
     WidgetsBinding.instance.removeObserver(this);
+    local?.close();
     super.dispose();
   }
 
@@ -115,8 +127,21 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   String get token => _token;
   HubClient get hub => _client;
 
-  /// False on a phone that has not been paired with the PC yet.
-  bool get connected => _hubUrl.isNotEmpty;
+  /// Gambit always works: on its own, or through a paired PC.
+  bool get connected => true;
+
+  /// A phone that shows a PC's data.
+  bool get paired => isPhone && _hubUrl.isNotEmpty && _hubUrl != 'http://local';
+
+  /// The AI coding agents (agy, OpenCode) run only on a PC: here, or on the PC this phone is
+  /// paired with.
+  bool get agentsAvailable => !isPhone || paired;
+
+  /// Restart the engine after its settings changed (or Stockfish was downloaded).
+  Future<void> reloadEngine() async {
+    await local?.startEngine();
+    notifyListeners();
+  }
 
   /// Turn what the user typed ("192.168.1.5", "pc.tailnet:8765") into a hub URL.
   static String normalizeAddress(String input) {
@@ -127,6 +152,21 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     return uri.hasPort ? '${uri.scheme}://${uri.host}:${uri.port}' : '${uri.scheme}://${uri.host}:$hubPort';
   }
 
+  /// Pair with a PC: this phone's own data goes to the PC first, then the phone shows the PC's.
+  /// Returns what moved (per kind), or null when there was nothing local to move.
+  Future<Map<String, int>?> pairWith(String url, String token) async {
+    Map<String, int>? moved;
+    final mine = local;
+    if (mine != null && !paired) {
+      final bundle = await mine.client().exportBundle();
+      final hasData =
+          (bundle['games'] as List).isNotEmpty || (bundle['repertoires'] as List).any((r) => r['builtin'] != 1);
+      if (hasData) moved = await HubClient(baseUrl: url, token: token).mergeBundle(bundle);
+    }
+    await setHub(url, token);
+    return moved;
+  }
+
   Future<void> setHub(String url, String token) async {
     final changedHub = url.trim() != _hubUrl;
     _hubUrl = url.trim();
@@ -135,9 +175,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await _prefs.setString('hubToken', _token);
     // Saved data and queued changes belong to one hub; a different PC starts clean.
     if (changedHub) await _store?.clearAll();
-    _client = HubClient(baseUrl: _hubUrl, token: _token, offline: _store);
+    _client = _makeClient(local, _hubUrl, _token, _store);
     _listen();
     notifyListeners();
+    startSync();
     syncNow(force: true);
   }
 
@@ -154,20 +195,51 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> setAllowPhones(bool value) async {
     if (value == allowPhones) return;
     await _prefs.setBool('allowPhones', value);
+    await local?.startServer(lan: value);
     _hubRestarts++;
     notifyListeners();
   }
 
-  Future<void> disconnect() async {
+  /// Unpair from the PC. The PC's games, reviews and training come along when it is reachable,
+  /// so the phone keeps working on its own.
+  ///
+  /// What the phone did while paired is sent to the PC first. If some of it cannot be sent (PC
+  /// off), this throws [UnsentChanges] and stays paired, unless [force] drops those changes.
+  Future<void> disconnect({bool force = false}) async {
+    final mine = local;
+    if (paired) {
+      await syncNow(force: true);
+      if (_client.pendingChanges > 0 && !force) throw UnsentChanges(_client.pendingChanges);
+      if (mine != null) {
+        try {
+          importBundle(mine.db, await _client.exportBundle().timeout(const Duration(seconds: 60)));
+        } catch (_) {
+          // PC not reachable: the phone keeps what it had before pairing
+        }
+      }
+    }
+    _timer?.cancel();
+    _timer = null;
+    WidgetsBinding.instance.removeObserver(this);
     await _prefs.remove('hubUrl');
     await _prefs.remove('hubToken');
-    _hubUrl = isPhone ? '' : defaultDesktopHubUrl;
+    _hubUrl = '';
     _token = '';
     await _store?.clearAll();
-    _client = HubClient(baseUrl: _hubUrl, offline: _store);
+    _client = _makeClient(local, '', '', _store);
     _listen();
     notifyListeners();
   }
+}
+
+/// Unpairing now would lose what this phone did while the PC was out of reach.
+class UnsentChanges implements Exception {
+  UnsentChanges(this.count);
+  final int count;
+  String get message =>
+      "Can't reach your PC. $count change${count == 1 ? '' : 's'} from this phone not sent yet: turn the PC on and try again.";
+  @override
+  String toString() => message;
 }
 
 class AppScope extends InheritedNotifier<AppState> {

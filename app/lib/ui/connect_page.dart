@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import '../app_state.dart';
 import 'theme.dart';
 
-/// Phone first-run: pair with the PC hub. All analysis stays on the PC.
+/// Phone: pair with the Gambit PC app. The phone's own data moves to the PC first.
 class ConnectPage extends StatefulWidget {
   const ConnectPage({super.key});
 
@@ -41,11 +41,16 @@ class _ConnectPageState extends State<ConnectPage> {
     try {
       final probe = HubClient(baseUrl: url);
       if (!await probe.ping()) {
-        throw Exception('No Gambit hub at $url. Is the PC on, on the same Wi-Fi, and the hub started?');
+        throw Exception('No Gambit PC app at $url. Is the PC on, on the same Wi-Fi, with "Allow phones to connect" switched on?');
       }
       final token = await probe.pairClaim(_code.text.trim(), name: _deviceName());
       if (!mounted) return;
-      await AppScope.of(context).setHub(url, token);
+      final moved = await AppScope.of(context).pairWith(url, token);
+      if (!mounted) return;
+      final n = moved == null ? 0 : (moved['games'] ?? 0);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(moved == null ? 'Paired with your PC.' : 'Paired. $n games and your training moved to the PC.')));
+      Navigator.of(context).maybePop();
     } catch (e) {
       setState(() => _error = friendlyError(e));
     } finally {
@@ -74,7 +79,7 @@ class _ConnectPageState extends State<ConnectPage> {
                     textAlign: TextAlign.center, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
                 const Text(
-                  'Your PC does the analysis and keeps your games. This phone just shows them.',
+                  'Your PC analyses faster and can run the AI coding agents. What you did on this phone moves to the PC.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Palette.muted, height: 1.4),
                 ),

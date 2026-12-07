@@ -56,7 +56,7 @@ double _round(double x, int digits) {
   return (m[1]!.trim(), rest.isEmpty ? null : rest);
 }
 
-String _moveText(List<Row> path, [int start = 0]) {
+String _moveText(List<DbRow> path, [int start = 0]) {
   final parts = <String>[];
   for (var i = start; i < path.length; i++) {
     final n = path[i];
@@ -126,7 +126,7 @@ class OpeningsService {
     return db.db.lastInsertRowId;
   }
 
-  Row? getRepertoire(int repId) => db.one('SELECT * FROM repertoires WHERE id = ?', [repId]);
+  DbRow? getRepertoire(int repId) => db.one('SELECT * FROM repertoires WHERE id = ?', [repId]);
 
   void updateRepertoire(int repId, {String? name, String? description, bool? enabled}) {
     if (name != null) {
@@ -252,7 +252,7 @@ class OpeningsService {
     while (stack.isNotEmpty) {
       final n = stack.removeLast();
       doomed.add(n);
-      stack.addAll([for (final x in kids[n] ?? const <Row>[]) x['id'] as int]);
+      stack.addAll([for (final x in kids[n] ?? const <DbRow>[]) x['id'] as int]);
     }
     db.transaction(() {
       for (final n in doomed) {
@@ -305,14 +305,14 @@ class OpeningsService {
 
   // ---------------- tree helpers ----------------
 
-  List<Row> _nodes(int repId) => db.select(
+  List<DbRow> _nodes(int repId) => db.select(
       'SELECT n.id, n.parent_id, n.chapter_id, n.ply, n.san, n.uci, n.epd, n.comment, n.source, '
       'c.due, c.stability, c.difficulty, c.last_review, c.state, c.reps, c.lapses '
       'FROM rep_nodes n LEFT JOIN rep_cards c ON c.node_id = n.id WHERE n.rep_id = ? ORDER BY n.id',
       [repId]);
 
-  static Map<int, List<Row>> _children(List<Row> nodes) {
-    final kids = <int, List<Row>>{};
+  static Map<int, List<DbRow>> _children(List<DbRow> nodes) {
+    final kids = <int, List<DbRow>>{};
     for (final n in nodes) {
       kids.putIfAbsent(n['parent_id'] as int, () => []).add(n);
     }
@@ -320,7 +320,7 @@ class OpeningsService {
   }
 
   /// Every root-to-leaf path in lesson order (chapter order, then tree order).
-  List<Map<String, dynamic>> _lines(Row rep, List<Row> nodes, int now) {
+  List<Map<String, dynamic>> _lines(DbRow rep, List<DbRow> nodes, int now) {
     final kids = _children(nodes);
     final chapters = {
       for (final r in db.select('SELECT id, ord, title FROM rep_chapters WHERE rep_id = ?', [rep['id']])) r['id']: r,
@@ -328,8 +328,8 @@ class OpeningsService {
     final color = rep['color'] as String;
     final out = <Map<String, dynamic>>[];
 
-    void walk(int parentId, List<Row> path) {
-      final children = kids[parentId] ?? const <Row>[];
+    void walk(int parentId, List<DbRow> path) {
+      final children = kids[parentId] ?? const <DbRow>[];
       if (children.isEmpty && path.isNotEmpty) {
         final leaf = path.last;
         final users = path.where((n) => userMovesOn(n['ply'] as int, color)).toList();
@@ -371,7 +371,7 @@ class OpeningsService {
 
   // ---------------- overview / detail ----------------
 
-  Map<String, dynamic> _repStats(Row rep, int now) {
+  Map<String, dynamic> _repStats(DbRow rep, int now) {
     final nodes = _nodes(rep['id'] as int);
     final lines = _lines(rep, nodes, now);
     final userNodes = nodes.where((n) => userMovesOn(n['ply'] as int, rep['color'] as String)).toList();
@@ -501,7 +501,7 @@ class OpeningsService {
 
   // ---------------- training sessions ----------------
 
-  Map<String, dynamic> _payload(Row rep, Map<int, Row> byId, Map<String, dynamic> line, String mode, int now) {
+  Map<String, dynamic> _payload(DbRow rep, Map<int, DbRow> byId, Map<String, dynamic> line, String mode, int now) {
     final path = [for (final i in line['path'] as List<int>) byId[i]!];
     final chapter = line['chapter_id'] == null
         ? null
@@ -547,7 +547,7 @@ class OpeningsService {
     final reps = repId != null
         ? [?getRepertoire(repId)]
         : db.select('SELECT * FROM repertoires WHERE enabled = 1 ORDER BY id');
-    (List<int>, Map<String, dynamic>, Row, Map<int, Row>)? best;
+    (List<int>, Map<String, dynamic>, DbRow, Map<int, DbRow>)? best;
     for (final rep in reps) {
       final nodes = _nodes(rep['id'] as int);
       final byId = {for (final n in nodes) n['id'] as int: n};

@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app_state.dart';
 import '../update_checker.dart';
 import 'board_look_picker.dart';
+import 'connect_page.dart';
 import 'theme.dart';
 
 /// Settings as its own page. On the phone it is opened from the gear in the Review header
@@ -221,7 +222,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     Text('Settings',
                         style: TextStyle(fontSize: phone ? 22 : 28, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
                 const SizedBox(height: 4),
-                const Text('Saved on the PC hub. Every device uses the same settings.',
+                const Text("Saved on this device. A paired phone uses its PC's settings.",
                     style: TextStyle(color: Palette.muted, fontSize: 13)),
                 if (_error != null) ...[const SizedBox(height: 14), _errorBanner()],
                 SizedBox(height: phone ? 18 : 24),
@@ -516,7 +517,31 @@ class _SettingsPageState extends State<SettingsPage> {
 
   // ---------------- connection / pairing ----------------
 
-  List<Widget> _phoneConnection(AppState app, bool phone) => [
+  List<Widget> _phoneConnection(AppState app, bool phone) => !app.paired
+      ? [
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ConnectPage())),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                child: Row(children: [
+                  Icon(Icons.computer_rounded, size: 18, color: Palette.accent),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Pair with your PC', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5)),
+                      SizedBox(height: 2),
+                      Text('Optional. Gambit has a PC app that enables powerful analysis.',
+                          style: TextStyle(color: Palette.muted, fontSize: 12.5)),
+                    ]),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        ]
+      : [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(children: [
@@ -539,13 +564,21 @@ class _SettingsPageState extends State<SettingsPage> {
         Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: () => app.disconnect(),
+            onTap: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              try {
+                await app.disconnect();
+                messenger.showSnackBar(const SnackBar(content: Text('Unpaired. Your games are kept on this phone.')));
+              } on UnsentChanges catch (e) {
+                messenger.showSnackBar(SnackBar(content: Text(e.message)));
+              }
+            },
             child: const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(children: [
                 Icon(Icons.link_off_rounded, size: 18, color: Palette.loss),
                 SizedBox(width: 12),
-                Text('Disconnect or change PC', style: TextStyle(color: Palette.loss, fontWeight: FontWeight.w600)),
+                Text('Unpair this phone', style: TextStyle(color: Palette.loss, fontWeight: FontWeight.w600)),
               ]),
             ),
           ),

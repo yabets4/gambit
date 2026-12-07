@@ -211,7 +211,7 @@ const Map<String, Object?> defaultSettings = {
 
 int nowSeconds() => DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
-typedef Row = Map<String, Object?>;
+typedef DbRow = Map<String, Object?>;
 
 class GambitDb {
   GambitDb._(this.db) {
@@ -238,10 +238,10 @@ class GambitDb {
 
   void close() => db.close();
 
-  List<Row> select(String sql, [List<Object?> args = const []]) =>
+  List<DbRow> select(String sql, [List<Object?> args = const []]) =>
       [for (final r in db.select(sql, args)) Map<String, Object?>.from(r)];
 
-  Row? one(String sql, [List<Object?> args = const []]) {
+  DbRow? one(String sql, [List<Object?> args = const []]) {
     final rows = select(sql, args);
     return rows.isEmpty ? null : rows.first;
   }
@@ -301,7 +301,7 @@ class GambitDb {
   ];
 
   /// Insert new games; for known ids only fill in site accuracies that arrived later.
-  int upsertGames(Iterable<Row> rows) {
+  int upsertGames(Iterable<DbRow> rows) {
     final stmt = db.prepare(
       'INSERT INTO games (${_gameCols.join(', ')}, imported_at) VALUES (${List.filled(_gameCols.length + 1, '?').join(', ')}) '
       'ON CONFLICT(id) DO UPDATE SET '
@@ -343,12 +343,12 @@ class GambitDb {
     return (where.isEmpty ? '' : 'WHERE ${where.join(' AND ')}', args);
   }
 
-  List<Row> openingFamilies() => select(
+  List<DbRow> openingFamilies() => select(
       "SELECT CASE WHEN instr(opening, ':') > 0 THEN substr(opening, 1, instr(opening, ':') - 1) "
       "ELSE opening END AS name, COUNT(*) AS games FROM games WHERE opening IS NOT NULL AND opening <> '' "
       'GROUP BY name ORDER BY games DESC, name');
 
-  List<Row> listGames({int limit = 50, int offset = 0, String? site, String? timeClass, String? opening}) {
+  List<DbRow> listGames({int limit = 50, int offset = 0, String? site, String? timeClass, String? opening}) {
     final (where, args) = _filters(site, timeClass, opening);
     return select(
       'SELECT g.id, g.site, g.url, g.white, g.black, g.white_elo, g.black_elo, g.result, g.user_color, '
@@ -365,7 +365,7 @@ class GambitDb {
     return one('SELECT COUNT(*) AS n FROM games g $where', args)!['n'] as int;
   }
 
-  Row gameStats({String? site, String? timeClass, String? opening}) {
+  DbRow gameStats({String? site, String? timeClass, String? opening}) {
     final (where, args) = _filters(site, timeClass, opening);
     return one(
       "SELECT SUM(CASE WHEN (g.result='1-0' AND g.user_color='white') OR (g.result='0-1' AND g.user_color='black') THEN 1 ELSE 0 END) AS wins, "
@@ -379,7 +379,7 @@ class GambitDb {
     )!;
   }
 
-  Row? getGame(String id) => one('SELECT * FROM games WHERE id = ?', [id]);
+  DbRow? getGame(String id) => one('SELECT * FROM games WHERE id = ?', [id]);
 
   List<String> unanalyzedGameIds(int limit) => [
         for (final r in select(
@@ -434,9 +434,9 @@ class GambitDb {
     run('UPDATE jobs SET ${sets.join(', ')} WHERE id = ?', [...args, id]);
   }
 
-  List<Row> recentJobs([int limit = 30]) => select('SELECT * FROM jobs ORDER BY id DESC LIMIT ?', [limit]);
+  List<DbRow> recentJobs([int limit = 30]) => select('SELECT * FROM jobs ORDER BY id DESC LIMIT ?', [limit]);
 
-  Row? getJob(int id) => one('SELECT * FROM jobs WHERE id = ?', [id]);
+  DbRow? getJob(int id) => one('SELECT * FROM jobs WHERE id = ?', [id]);
 
   /// Jobs left running or queued by a previous run can never finish.
   void failStaleJobs() =>

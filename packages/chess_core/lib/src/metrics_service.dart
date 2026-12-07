@@ -55,7 +55,7 @@ void _stableSort<T>(List<T> list, int Function(T a, T b) compare) {
   }
 }
 
-double? _score(Row g) {
+double? _score(DbRow g) {
   final r = g['result'], c = g['user_color'];
   if ((c != 'white' && c != 'black') || !const {'1-0', '0-1', '1/2-1/2'}.contains(r)) return null;
   if (r == '1/2-1/2') return 0.5;
@@ -97,7 +97,7 @@ class UserClock {
 
 class _Game {
   _Game(this.row, this.score);
-  final Row row;
+  final DbRow row;
   final double score;
   int? elo;
   double? acc, siteAcc, ep10;
@@ -141,7 +141,7 @@ bool lostOnTime(String? pgn) {
 }
 
 /// The user's clock after each of their moves, and seconds spent on each (null if untimed).
-UserClock? userClock(Row g) {
+UserClock? userClock(DbRow g) {
   final tc = parseTimeControl(g['time_control'] as String?);
   if (tc == null) return null;
   final pgn = g['pgn'] as String? ?? '';

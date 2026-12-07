@@ -26,12 +26,12 @@ class JobQueue {
   final GameImporter importer;
   final Set<String> Function() _book;
 
-  final _changes = StreamController<Row>.broadcast();
+  final _changes = StreamController<DbRow>.broadcast();
   Future<void> _tail = Future.value();
   int _pending = 0;
 
   /// Every job row after each change (status, progress, message).
-  Stream<Row> get changes => _changes.stream;
+  Stream<DbRow> get changes => _changes.stream;
 
   int get pending => _pending;
 

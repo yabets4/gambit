@@ -74,7 +74,7 @@ class PuzzleService {
     };
   }
 
-  Map<String, dynamic> _item(Row row, Row? g) => {
+  Map<String, dynamic> _item(DbRow row, DbRow? g) => {
         'id': row['id'],
         'game_id': row['game_id'],
         'ply': row['ply'],

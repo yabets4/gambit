@@ -108,7 +108,7 @@ class PairingService {
     return false;
   }
 
-  List<Row> devices() => db.select('SELECT id, name, created, last_seen FROM devices ORDER BY created');
+  List<DbRow> devices() => db.select('SELECT id, name, created, last_seen FROM devices ORDER BY created');
 
   bool revoke(String id) => db.run('DELETE FROM devices WHERE id = ?', [id]) > 0;
 }

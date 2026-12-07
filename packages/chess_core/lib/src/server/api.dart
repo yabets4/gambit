@@ -76,7 +76,8 @@ class GambitApi {
 
   /// Present on a PC that can pair phones.
   final PairingService? pairing;
-  final int bookSize;
+  /// Opening-book positions loaded (shown in `/api/status`).
+  int bookSize;
   final Future<List<String>> Function()? lanAddresses;
   final int port;
   final void Function()? onShutdown;
@@ -354,7 +355,7 @@ class GambitApi {
     throw ApiError(404, 'Not Found');
   }
 
-  Row _rep(int id) {
+  DbRow _rep(int id) {
     final rep = openings.getRepertoire(id);
     if (rep == null) throw ApiError(404, 'repertoire not found');
     return rep;
@@ -378,7 +379,7 @@ class GambitApi {
     if (!engine.hasLocal) throw ApiError(503, 'no chess engine is installed yet; set one up in Settings');
   }
 
-  Map<String, dynamic>? _currentAnalysis(Row game) {
+  Map<String, dynamic>? _currentAnalysis(DbRow game) {
     var a = db.getAnalysis(game['id'] as String);
     // rules changed: re-grade with the current rules (no engine) and save
     if (a != null && a['version'] != reviewVersion && a['raw'] != null) a = currentAnalysis(db, game, a, book: jobs.book());

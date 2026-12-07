@@ -46,7 +46,7 @@ String? journalKindOf(Map<String, dynamic> m) {
 }
 
 /// A stored review graded under the current rules (re-graded and saved if it was older).
-Map<String, dynamic> currentAnalysis(GambitDb db, Row game, Map<String, dynamic> data, {Set<String> book = const {}}) {
+Map<String, dynamic> currentAnalysis(GambitDb db, DbRow game, Map<String, dynamic> data, {Set<String> book = const {}}) {
   if (data['version'] != reviewVersion && data['raw'] != null) {
     data = reclassify(game['pgn'] as String, data, book: book);
     db.saveAnalysis(game['id'] as String, data);
@@ -99,7 +99,7 @@ class JournalService {
     return {'entries': filtered, 'counts': counts};
   }
 
-  Map<String, dynamic> _entry(Row game, Map<String, dynamic> m, String? kind, Row? note) {
+  Map<String, dynamic> _entry(DbRow game, Map<String, dynamic> m, String? kind, DbRow? note) {
     final ply = (m['ply'] as num).toInt();
     return {
       'game_id': game['id'],

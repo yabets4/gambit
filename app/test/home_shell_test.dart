@@ -72,7 +72,7 @@ void main() {
 
     await t.tap(find.byTooltip('Settings'));
     await _settle(t);
-    expect(find.text('Saved on the PC hub. Every device uses the same settings.'), findsOneWidget);
+    expect(find.text("Saved on this device. A paired phone uses its PC's settings."), findsOneWidget);
   });
 
   testWidgets('a tab keeps its data and scroll position when you come back', (t) async {
